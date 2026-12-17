@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+  <title id="title">Task 与 Automation</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="24" y="24" width="432" height="338" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="240" y="54" font-size="20" font-weight="600" fill="#24292f">Task · 用户确认计划</text>
+    <rect x="504" y="24" width="432" height="338" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="720" y="54" font-size="20" font-weight="600" fill="#24292f">Automation · 定时执行</text>
+    <rect x="48" y="76" width="384" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="240" y="103" font-size="20" font-weight="600" fill="#24292f">Plan Mode</text>
+    <text x="240" y="127" font-size="15" font-weight="400" fill="#57606a">生成待确认计划</text>
+    <rect x="528" y="76" width="384" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="720" y="103" font-size="20" font-weight="600" fill="#24292f">指令与执行时间</text>
+    <text x="720" y="127" font-size="15" font-weight="400" fill="#57606a">执行一次 / 周期执行</text>
+    <path d="M240 144 L240 167" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M720 144 L720 167" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="48" y="172" width="384" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="240" y="199" font-size="20" font-weight="600" fill="#28568f">待确认的任务</text>
+    <text x="240" y="223" font-size="15" font-weight="400" fill="#57606a">任务目标与要求</text>
+    <rect x="528" y="172" width="384" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="720" y="199" font-size="20" font-weight="600" fill="#28568f">触发记录</text>
+    <text x="720" y="223" font-size="15" font-weight="400" fill="#57606a">检查是否已创建 Run</text>
+    <path d="M240 240 L240 263" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M720 240 L720 263" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="48" y="268" width="384" height="68" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="240" y="297" font-size="20" font-weight="600" fill="#24292f">用户确认</text>
+    <text x="240" y="321" font-size="15" font-weight="400" fill="#57606a">接受后执行；拒绝则取消</text>
+    <rect x="528" y="268" width="384" height="68" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="720" y="297" font-size="20" font-weight="600" fill="#24292f">保存并创建 Run</text>
+    <text x="720" y="321" font-size="15" font-weight="400" fill="#57606a">一起保存触发记录、消息、Run</text>
+    <path d="M240 366 L240 386 L480 386 L480 413" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M720 366 L720 386 L480 386" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="240" y="418" width="480" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="451" font-size="20" font-weight="600" fill="#28568f">Run · AgentRuntime</text>
+    <text x="480" y="475" font-size="15" font-weight="400" fill="#57606a">执行任务 · 更新 Task 进度</text>
+  </g>
+</svg>

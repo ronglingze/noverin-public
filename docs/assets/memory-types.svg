@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">四种长期记忆与两条学习路径</title>
+  <desc id="desc">Core、Semantic、Episodic Memory 由两阶段记忆学习提取与整合；Procedural Memory 通过相似 Run 轨迹匹配与 Skill 蒸馏生成。普通记忆按规则审核，Skill 需人工审核后安装。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="24" y="20" width="912" height="148" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5"/>
+    <text x="480" y="50" font-size="22" font-weight="600" fill="#24292f">Memory · 长期记忆</text>
+    <rect x="40" y="70" width="208" height="78" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="144" y="101" font-size="19" font-weight="600" fill="#24292f">Core Memory</text>
+    <text x="144" y="126" font-size="16" fill="#57606a">用户偏好与约束</text>
+    <rect x="264" y="70" width="208" height="78" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="368" y="101" font-size="19" font-weight="600" fill="#24292f">Semantic Memory</text>
+    <text x="368" y="126" font-size="16" fill="#57606a">事实与知识</text>
+    <rect x="488" y="70" width="208" height="78" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="592" y="101" font-size="19" font-weight="600" fill="#24292f">Episodic Memory</text>
+    <text x="592" y="126" font-size="16" fill="#57606a">历史经验与教训</text>
+    <rect x="712" y="70" width="208" height="78" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="816" y="101" font-size="19" font-weight="600" fill="#24292f">Procedural Memory</text>
+    <text x="816" y="126" font-size="16" fill="#57606a">可复用操作流程</text>
+    <g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M144 148 V190 H592 V148 M368 148 V210"/>
+      <path d="M816 148 V210"/>
+    </g>
+    <rect x="40" y="210" width="656" height="146" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <rect x="712" y="210" width="208" height="146" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="368" y="240" font-size="20" font-weight="600" fill="#24292f">Memory Learning</text>
+    <text x="816" y="240" font-size="20" font-weight="600" fill="#24292f">Skill Learning</text>
+    <rect x="56" y="260" width="288" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <rect x="392" y="260" width="288" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="200" y="290" font-size="20" font-weight="600" fill="#28568f">Extraction</text>
+    <text x="200" y="316" font-size="16" fill="#57606a">LLM 提取与分类</text>
+    <text x="536" y="290" font-size="20" font-weight="600" fill="#28568f">Consolidation</text>
+    <text x="536" y="316" font-size="16" fill="#57606a">检索、去重与整合</text>
+    <rect x="724" y="254" width="184" height="35" rx="6" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="816" y="277" font-size="16" fill="#28568f">相似 Run 轨迹匹配</text>
+    <rect x="724" y="310" width="184" height="35" rx="6" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="816" y="333" font-size="18" fill="#28568f">Skill 蒸馏</text>
+    <g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M348 298 H386" marker-end="url(#arrow)"/>
+      <path d="M816 292 V306" marker-end="url(#arrow)"/>
+      <path d="M368 360 V380 H816 V360"/>
+      <path d="M480 380 V400" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="40" y="405" width="880" height="42" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="433" font-size="20" font-weight="600" fill="#24292f">分级审核与生命周期管理</text>
+  </g>
+</svg>

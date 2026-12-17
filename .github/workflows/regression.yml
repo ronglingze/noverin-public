@@ -1,0 +1,101 @@
+name: Noverin full regression
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  PYTHONNOUSERSITE: '1'
+  PYTHONUTF8: '1'
+
+# Superseded pushes do not need to consume another full cross-platform run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            backend/constraints.txt
+      - run: python -m pip install -c backend/constraints.txt -e 'backend[test,check,evaluation]'
+      - run: python -m pip check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - run: npm install -g @earendil-works/pi-coding-agent@1.6.0
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - run: python -s scripts/check.py full
+
+  desktop:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            backend/constraints.txt
+      - run: python -m pip install -c ../backend/constraints.txt -e '../backend[test]'
+      - run: python -m pip check
+      - run: brew install ripgrep
+      - run: npm install -g @anthropic-ai/sandbox-runtime@0.0.83 @earendil-works/pi-coding-agent@1.6.0
+      - run: python -m pytest -q ../backend/tests/test_ripgrep.py ../backend/tests/test_workspace_executor.py ../backend/tests/test_tool_search.py ../backend/tests/test_sandbox_process.py
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:e2e
+        env:
+          NOVERIN_E2E_PYTHON: python
+      - run: npm run test:e2e
+        env:
+          NOVERIN_E2E_PYTHON: python
+          NOVERIN_HTTPS_TEST: '1'
+
+  windows-secrets:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            backend/constraints.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - run: npm install -g @earendil-works/pi-coding-agent@1.6.0
+      - name: Install ripgrep 15.1.0
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "ripgrep.zip"
+          Invoke-WebRequest "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-pc-windows-msvc.zip" -OutFile $archive
+          Expand-Archive $archive -DestinationPath $env:RUNNER_TEMP
+          Join-Path $env:RUNNER_TEMP "ripgrep-15.1.0-x86_64-pc-windows-msvc" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - run: python -m pip install -c backend/constraints.txt -e 'backend[test,check,evaluation]'
+      - run: python -m pip check
+      - run: rg --version
+      - run: python -m pytest -q -rs backend/tests

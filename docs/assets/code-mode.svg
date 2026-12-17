@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title">
+  <title id="title">Code Mode 子调用流程</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="24" y="24" width="912" height="76" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="57" font-size="21" font-weight="600" fill="#24292f">LLM</text>
+    <text x="480" y="82" font-size="16" font-weight="400" fill="#57606a">生成 Python 代码</text>
+    <path d="M480 104 V131" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="24" y="136" width="912" height="190" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="480" y="166" font-size="20" font-weight="600" fill="#24292f">execute_code · 内置工具</text>
+    <rect x="48" y="184" width="300" height="118" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="198" y="217" font-size="22" font-weight="600" fill="#28568f">Monty</text>
+    <text x="198" y="244" font-size="16" font-weight="400" fill="#57606a">执行 Python 代码</text>
+    <text x="198" y="280" font-size="16" font-weight="400" fill="#57606a">处理工具结果</text>
+    <rect x="612" y="184" width="300" height="118" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="762" y="217" font-size="19" font-weight="600" fill="#24292f">Dispatcher / Executor</text>
+    <text x="762" y="244" font-size="16" font-weight="400" fill="#57606a">校验并执行工具</text>
+    <text x="762" y="280" font-size="16" font-weight="400" fill="#57606a">Builtin / 只读 MCP</text>
+    <path d="M353 224 H607" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+    <text x="480" y="211" font-size="16" font-weight="400" fill="#28568f">call_tool()</text>
+    <path d="M607 272 H353" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+    <text x="480" y="291" font-size="16" font-weight="400" fill="#28568f">中间结果</text>
+    <path d="M480 330 V357" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="24" y="362" width="912" height="54" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="396" font-size="21" font-weight="600" fill="#24292f">最终结果返回 LLM</text>
+  </g>
+</svg>

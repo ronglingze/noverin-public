@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "CommonJS", "moduleResolution": "Node", "outDir": ".build/dist-electron",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true, "types": ["node"], "composite": true
+  },
+  "include": ["electron/**/*.ts"]
+}

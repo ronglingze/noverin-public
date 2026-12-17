@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img" aria-labelledby="title desc">
+  <title id="title">Context 的组成</title>
+  <desc id="desc">Context 各组成部分与 Chat Completions API 字段的对应关系。基础指令与动态指令使用 system，参考信息与历史摘要使用 user，近期历史保留原有角色，图片使用 user 图片块，工具声明使用独立 tools 参数。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <rect x="16" y="12" width="928" height="694" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="480" y="40" text-anchor="middle" font-size="21" font-weight="600" fill="#24292f">Context</text>
+    <rect x="30" y="54" width="900" height="244" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="48" y="81" font-size="19" font-weight="600" fill="#24292f">System Message</text>
+    <rect x="48" y="94" width="864" height="112" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="115" font-size="17" font-weight="500" fill="#24292f">System Prompt</text>
+    <rect x="64" y="124" width="832" height="32" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="80" y="145" font-size="16" font-weight="500" fill="#24292f">Base Instructions</text>
+    <text x="320" y="145" font-size="16" fill="#57606a">基础执行规则</text>
+    <rect x="64" y="162" width="832" height="32" rx="5" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="80" y="183" font-size="16" font-weight="500" fill="#28568f">Dynamic Instructions</text>
+    <text x="320" y="183" font-size="16" fill="#57606a">按需补充的执行规则（独立 system 消息）</text>
+    <rect x="48" y="212" width="864" height="32" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="233" font-size="17" font-weight="500" fill="#24292f">Core Memory</text>
+    <text x="320" y="233" font-size="16" fill="#57606a">稳定事实、用户偏好</text>
+    <rect x="48" y="250" width="864" height="32" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="271" font-size="17" font-weight="500" fill="#24292f">Skill Catalog</text>
+    <text x="320" y="271" font-size="16" fill="#57606a">已启用 Skill 的名称和描述</text>
+    <rect x="30" y="310" width="900" height="164" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="48" y="337" font-size="19" font-weight="600" fill="#24292f">Reference Context</text>
+    <rect x="48" y="350" width="864" height="32" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="371" font-size="17" font-weight="500" fill="#24292f">Memory Index</text>
+    <text x="320" y="371" font-size="16" fill="#57606a">相关长期记忆的目录</text>
+    <rect x="48" y="388" width="864" height="32" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="409" font-size="17" font-weight="500" fill="#24292f">Wiki Index</text>
+    <text x="320" y="409" font-size="16" fill="#57606a">相关项目知识的目录</text>
+    <rect x="48" y="426" width="864" height="32" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="64" y="447" font-size="17" font-weight="500" fill="#24292f">Task State</text>
+    <text x="320" y="447" font-size="16" fill="#57606a">当前任务状态</text>
+    <rect x="30" y="486" width="900" height="46" rx="6" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="48" y="515" font-size="18" font-weight="600" fill="#28568f">History Summary</text>
+    <text x="320" y="515" font-size="16" fill="#57606a">旧历史的文本摘要（可能含图片引用）</text>
+    <rect x="30" y="538" width="900" height="46" rx="6" fill="#f6f8fa"/>
+    <text x="48" y="567" font-size="18" font-weight="600" fill="#24292f">Recent History</text>
+    <text x="320" y="567" font-size="16" fill="#57606a">近期用户消息、模型回复、工具调用及结果</text>
+    <rect x="30" y="590" width="900" height="46" rx="6" fill="#f6f8fa"/>
+    <text x="48" y="619" font-size="18" font-weight="600" fill="#24292f">Tool Schemas</text>
+    <text x="320" y="619" font-size="16" fill="#57606a">当前可用工具的名称、描述、参数</text>
+    <rect x="30" y="642" width="900" height="46" rx="6" fill="#f6f8fa"/>
+    <text x="48" y="671" font-size="18" font-weight="600" fill="#24292f">Visual Input</text>
+    <text x="320" y="671" font-size="16" fill="#57606a">仅从 Recent History 加载图片（可选）</text>
+    <rect x="960" y="12" width="224" height="694" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="1072" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#24292f">API Request</text>
+    <text x="1072" y="55" text-anchor="middle" font-size="13" fill="#57606a">Chat Completions</text>
+    <path d="M930 176 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="156" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#28568f">role: system</text>
+    <text x="1072" y="189" text-anchor="middle" font-size="11" fill="#57606a">messages</text>
+    <path d="M930 392 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="372" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="390" text-anchor="middle" font-size="15" font-weight="500" fill="#28568f">role: user</text>
+    <text x="1072" y="405" text-anchor="middle" font-size="11" fill="#57606a">messages</text>
+    <path d="M930 509 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="489" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="507" text-anchor="middle" font-size="15" font-weight="500" fill="#28568f">role: user</text>
+    <text x="1072" y="522" text-anchor="middle" font-size="11" fill="#57606a">messages</text>
+    <path d="M930 561 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="541" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="566" text-anchor="middle" font-size="13" font-weight="500" fill="#28568f">role: user / assistant / tool</text>
+    <path d="M930 613 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="593" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="618" text-anchor="middle" font-size="15" font-weight="500" fill="#28568f">tools（独立参数）</text>
+    <path d="M930 665 H973" stroke="#94a3b8" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <rect x="978" y="645" width="188" height="40" rx="6" fill="#eff5ff" stroke="#a6bddb"/>
+    <text x="1072" y="670" text-anchor="middle" font-size="15" font-weight="500" fill="#28568f">role: user（图片块）</text>
+    <path d="M1072 706 V727" stroke="#94a3b8" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <rect x="960" y="732" width="224" height="32" rx="7" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="1072" y="754" text-anchor="middle" font-size="19" font-weight="600" fill="#24292f">LLM</text>
+  </g>
+</svg>

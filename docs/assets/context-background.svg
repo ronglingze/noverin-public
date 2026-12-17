@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="230" viewBox="0 0 960 230" role="img" aria-labelledby="title desc">
+<title id="title">异步上下文压缩</title>
+<desc id="desc">主循环继续调用模型与执行工具；后台生成候选摘要，下一轮请求前核验历史、合并新增消息并检查预算。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<text x="12" y="21" font-size="14" font-weight="600" fill="#57606a">主执行流程</text>
+<path d="M220.5 66 H252.5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M463 66 H495" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M705.5 66 H737.5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="12" y="35" width="208.5" height="62" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="116.25" y="63" font-size="19" fill="#24292f" font-weight="600" text-anchor="middle">准备请求</text>
+<text x="116.25" y="85" font-size="14" fill="#57606a" text-anchor="middle">超过后台阈值</text>
+<rect x="254.5" y="35" width="208.5" height="62" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="358.75" y="63" font-size="19" fill="#24292f" font-weight="600" text-anchor="middle">模型推理</text>
+<text x="358.75" y="85" font-size="14" fill="#57606a" text-anchor="middle">使用当前上下文</text>
+<rect x="497" y="35" width="208.5" height="62" rx="9" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="601.25" y="63" font-size="19" fill="#24292f" font-weight="600" text-anchor="middle">执行工具</text>
+<text x="601.25" y="85" font-size="14" fill="#57606a" text-anchor="middle">追加观察结果</text>
+<rect x="739.5" y="35" width="208.5" height="62" rx="9" fill="#eff5ff" stroke="#5484c9" stroke-width="1.2"/>
+<text x="843.75" y="63" font-size="19" fill="#28568f" font-weight="600" text-anchor="middle">下一轮请求</text>
+<text x="843.75" y="85" font-size="14" fill="#57606a" text-anchor="middle">校验摘要 / 检查预算</text>
+<text x="254.5" y="139" font-size="14" font-weight="600" fill="#57606a">后台压缩</text>
+<path d="M116.25 97 V151" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M220.5 184 H252.5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M705.5 184 H737.5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M843.75 153 V99" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="12" y="153" width="208.5" height="62" rx="9" fill="#eff5ff" stroke="#5484c9" stroke-width="1.2"/>
+<text x="116.25" y="181" font-size="19" fill="#28568f" font-weight="600" text-anchor="middle">消息快照</text>
+<text x="116.25" y="203" font-size="14" fill="#57606a" text-anchor="middle">固定待压缩历史</text>
+<rect x="254.5" y="153" width="451" height="62" rx="9" fill="#eff5ff" stroke="#5484c9" stroke-width="1.2"/>
+<text x="480" y="181" font-size="19" fill="#28568f" font-weight="600" text-anchor="middle">生成候选摘要</text>
+<text x="480" y="203" font-size="14" fill="#57606a" text-anchor="middle">与模型推理、工具执行并行</text>
+<rect x="739.5" y="153" width="208.5" height="62" rx="9" fill="#eff5ff" stroke="#5484c9" stroke-width="1.2"/>
+<text x="843.75" y="181" font-size="19" fill="#28568f" font-weight="600" text-anchor="middle">候选摘要</text>
+<text x="843.75" y="203" font-size="14" fill="#57606a" text-anchor="middle">等待请求边界确认</text>
+</g>
+</svg>

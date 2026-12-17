@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="847" viewBox="0 0 680 600" role="img" aria-labelledby="title desc">
+  <title id="title">Runtime 与 Agent Loop</title>
+  <desc id="desc">执行准备后进入顺时针闭环：准备上下文、模型决策、执行工具、观察结果。满足结束条件后退出。Policy、Checkpoint 和 Trace 贯穿执行过程。</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5484c9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+    <marker id="gray-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <rect x="12" y="140" width="656" height="338" rx="12" fill="#f6f9fd" stroke="#a6bddb" stroke-dasharray="6 5"/>
+    <g fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#gray-arrow)">
+      <path d="M156 92 V160"/>
+      <path d="M524 160 V92"/>
+    </g>
+    <g fill="none" stroke="#5484c9" stroke-width="2.5" marker-end="url(#blue-arrow)">
+      <path d="M288 201 H392"/>
+      <path d="M524 242 V372"/>
+      <path d="M392 413 H288"/>
+      <path d="M156 372 V242"/>
+    </g>
+    <g fill="#f6f8fa" stroke="#94a3b8">
+      <rect x="24" y="12" width="264" height="80" rx="8"/>
+      <rect x="392" y="12" width="264" height="80" rx="8"/>
+      <rect x="12" y="520" width="208" height="68" rx="8"/>
+      <rect x="236" y="520" width="208" height="68" rx="8"/>
+      <rect x="460" y="520" width="208" height="68" rx="8"/>
+    </g>
+    <g fill="#eff5ff" stroke="#5484c9" stroke-width="1.7">
+      <rect x="24" y="160" width="264" height="82" rx="8"/>
+      <rect x="392" y="160" width="264" height="82" rx="8"/>
+      <rect x="392" y="372" width="264" height="82" rx="8"/>
+      <rect x="24" y="372" width="264" height="82" rx="8"/>
+    </g>
+    <g font-size="22" font-weight="600" fill="#24292f">
+      <text x="156" y="43">执行准备</text>
+      <text x="524" y="43">Run 结束</text>
+    </g>
+    <g font-size="16" fill="#57606a">
+      <text x="156" y="69">Agent Setup · Memory</text>
+      <text x="524" y="69">保存状态 · 返回结果</text>
+      <text x="538" y="122" font-size="14" text-anchor="start">结束条件</text>
+      <text x="340" y="503" font-size="14">贯穿执行过程</text>
+    </g>
+    <g font-size="23" font-weight="600" fill="#28568f">
+      <text x="156" y="194">准备上下文</text>
+      <text x="524" y="194">模型决策</text>
+      <text x="524" y="406">执行工具</text>
+      <text x="156" y="406">观察结果</text>
+    </g>
+    <g font-size="18" fill="#57606a">
+      <text x="156" y="220">Context</text>
+      <text x="524" y="220">LLM</text>
+      <text x="524" y="432">Tools</text>
+      <text x="156" y="432">更新 RunState</text>
+    </g>
+    <g font-size="15" fill="#5484c9">
+      <text x="538" y="312" text-anchor="start">Tool Call</text>
+      <text x="142" y="312" text-anchor="end">下一轮</text>
+    </g>
+    <text x="340" y="303" font-size="34" font-weight="600" fill="#24292f">Agent Loop</text>
+    <text x="340" y="332" font-size="19" fill="#57606a">Runtime</text>
+    <g font-size="18" font-weight="600" fill="#24292f">
+      <text x="116" y="547">Policy</text>
+      <text x="340" y="547">Checkpoint</text>
+      <text x="564" y="547">Trace</text>
+    </g>
+    <g font-size="14" fill="#57606a">
+      <text x="116" y="570">预算控制与循环保护</text>
+      <text x="340" y="570">状态保存与恢复</text>
+      <text x="564" y="570">执行记录与证据</text>
+    </g>
+  </g>
+</svg>

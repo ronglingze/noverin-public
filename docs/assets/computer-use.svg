@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img" aria-labelledby="title">
+  <title id="title">桌面观察、操作与验证</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="240" y="24" width="480" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="51" font-size="20" font-weight="600" fill="#24292f">LLM</text>
+    <text x="480" y="75" font-size="15" font-weight="400" fill="#57606a">根据当前观察决定下一步</text>
+    <path d="M480 92 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="240" y="120" width="480" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="147" font-size="20" font-weight="600" fill="#28568f">Harness</text>
+    <text x="480" y="171" font-size="15" font-weight="400" fill="#57606a">窗口与控件校验 · 权限审批</text>
+    <path d="M480 188 V211" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="240" y="216" width="480" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="243" font-size="20" font-weight="600" fill="#24292f">agent-desktop</text>
+    <text x="480" y="267" font-size="15" font-weight="400" fill="#57606a">MCP / CLI · 观察或执行操作</text>
+    <path d="M480 284 V307" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="240" y="312" width="480" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="339" font-size="20" font-weight="600" fill="#28568f">Tool Result</text>
+    <text x="480" y="363" font-size="15" font-weight="400" fill="#57606a">AX 快照 / 截图 / 执行状态</text>
+    <path d="M724 344 H850 V56 H725" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#b)"/>
+    <text x="795" y="199" font-size="15" font-weight="400" fill="#28568f">下一轮</text>
+    <text x="480" y="423" font-size="16" font-weight="400" fill="#57606a">执行与观察交替进行，操作结果未知时先重新观察。</text>
+  </g>
+</svg>

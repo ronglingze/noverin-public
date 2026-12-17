@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="509" viewBox="0 0 800 424" role="img" aria-labelledby="title desc">
+  <title id="title">文本压缩与视觉历史</title>
+  <desc id="desc">History Summary 可能保留文本形式的图片引用，但不会触发加载。只从 Recent History 中的截图工具结果加载图片。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round"/></marker></defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <text x="400" y="24" font-size="19" font-weight="600" fill="#24292f">压缩前：Recent History</text>
+    <rect x="20" y="40" width="184" height="64" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="112" y="65" font-size="17" font-weight="600" fill="#24292f">工具结果 A</text>
+    <text x="112" y="88" font-size="14" font-weight="400" fill="#57606a">图片引用 A</text>
+    <rect x="212" y="40" width="184" height="64" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="304" y="65" font-size="17" font-weight="600" fill="#24292f">工具结果 B</text>
+    <text x="304" y="88" font-size="14" font-weight="400" fill="#57606a">图片引用 B</text>
+    <rect x="404" y="40" width="184" height="64" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="496" y="65" font-size="17" font-weight="600" fill="#24292f">工具结果 C</text>
+    <text x="496" y="88" font-size="14" font-weight="400" fill="#57606a">图片引用 C</text>
+    <rect x="596" y="40" width="184" height="64" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="688" y="65" font-size="17" font-weight="600" fill="#24292f">工具结果 D</text>
+    <text x="688" y="88" font-size="14" font-weight="400" fill="#57606a">图片引用 D</text>
+    <path d="M400 104 V138" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="470" y="124" font-size="14" font-weight="400" fill="#57606a">文本压缩</text>
+    <rect x="20" y="142" width="368" height="104" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="204" y="169" font-size="18" font-weight="600" fill="#24292f">History Summary</text>
+    <text x="204" y="195" font-size="16" font-weight="400" fill="#57606a">A、B 的文本摘要（可能含引用）</text>
+    <text x="204" y="221" font-size="14" font-weight="400" fill="#57606a">摘要中的引用不触发加载</text>
+    <rect x="412" y="142" width="368" height="104" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="596" y="169" font-size="18" font-weight="600" fill="#24292f">Recent History</text>
+    <rect x="424" y="181" width="164" height="50" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="506" y="201" font-size="15" font-weight="600" fill="#24292f">工具结果 C</text>
+    <text x="506" y="220" font-size="13" font-weight="400" fill="#57606a">引用 C</text>
+    <rect x="596" y="181" width="164" height="50" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="678" y="201" font-size="15" font-weight="600" fill="#24292f">工具结果 D</text>
+    <text x="678" y="220" font-size="13" font-weight="400" fill="#57606a">引用 D</text>
+    <path d="M596 246 V280" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="460" y="266" font-size="14" font-weight="400" fill="#57606a">去重、卸载、预算检查</text>
+    <rect x="412" y="284" width="368" height="98" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="596" y="308" font-size="18" font-weight="600" fill="#28568f">Visual Input</text>
+    <rect x="424" y="320" width="164" height="48" rx="7" fill="#ffffff" stroke="#7b9ed0"/>
+    <text x="506" y="349" font-size="17" font-weight="600" fill="#28568f">图片 C</text>
+    <rect x="596" y="320" width="164" height="48" rx="7" fill="#ffffff" stroke="#7b9ed0"/>
+    <text x="678" y="349" font-size="17" font-weight="600" fill="#28568f">图片 D</text>
+    <text x="400" y="409" font-size="14" font-weight="400" fill="#57606a">本地原图均保留，可用于 Trace 回放</text>
+  </g>
+</svg>

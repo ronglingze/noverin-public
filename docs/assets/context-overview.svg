@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="792" viewBox="0 0 800 660" role="img" aria-labelledby="title desc">
+  <title id="title">Context 管理总览</title>
+  <desc id="desc">先计算预算，按需进行文本压缩，只从 Recent History 提取截图工具结果中的图片引用。有可用视觉输入时管理视觉历史，否则跳过。最终检查预算并组装模型请求。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round"/></marker></defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <rect x="20" y="12" width="760" height="58" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="400" y="37" font-size="20" font-weight="600" fill="#28568f">预算管理</text>
+    <text x="400" y="56" font-size="14" font-weight="400" fill="#57606a">输入上限与压缩阈值</text>
+    <path d="M400 70 V90" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <rect x="20" y="94" width="760" height="136" rx="7" fill="#f6f9fd" stroke="#a6bddb"/>
+    <text x="400" y="119" font-size="20" font-weight="600" fill="#24292f">文本压缩（按需）</text>
+    <rect x="36" y="133" width="232" height="52" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="152" y="154" font-size="17" font-weight="600" fill="#28568f">滚动摘要</text>
+    <text x="152" y="173" font-size="12" font-weight="400" fill="#57606a">Rolling Summary</text>
+    <rect x="284" y="133" width="232" height="52" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="400" y="154" font-size="17" font-weight="600" fill="#28568f">渐进式摘要</text>
+    <text x="400" y="173" font-size="12" font-weight="400" fill="#57606a">Progressive Summary</text>
+    <rect x="532" y="133" width="232" height="52" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="648" y="154" font-size="17" font-weight="600" fill="#28568f">异步压缩</text>
+    <text x="648" y="173" font-size="12" font-weight="400" fill="#57606a">Asynchronous Compaction</text>
+    <text x="400" y="213" font-size="16" font-weight="600" fill="#28568f">异步混合式压缩</text>
+    <path d="M400 230 V250" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <rect x="20" y="254" width="760" height="54" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="400" y="277" font-size="18" font-weight="600" fill="#24292f">压缩后的文本 Context</text>
+    <text x="400" y="296" font-size="14" font-weight="400" fill="#57606a">History Summary + Recent History</text>
+    <path d="M400 308 V328" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <path d="M400 332 L570 380 L400 428 L230 380 Z" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="400" y="375" font-size="17" font-weight="600" fill="#24292f">近期历史有有效引用</text>
+    <text x="400" y="396" font-size="15" font-weight="400" fill="#57606a">且模型支持图片？</text>
+    <path d="M230 380 H160 V456" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="184" y="371" font-size="14" font-weight="400" fill="#57606a">有</text>
+    <path d="M570 380 H646 V456" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="617" y="371" font-size="14" font-weight="400" fill="#57606a">无</text>
+    <rect x="20" y="460" width="440" height="82" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="240" y="486" font-size="19" font-weight="600" fill="#28568f">视觉历史管理</text>
+    <text x="240" y="510" font-size="15" font-weight="400" fill="#57606a">近期历史 → 去重与卸载 → 加载图片</text>
+    <text x="240" y="529" font-size="13" font-weight="400" fill="#57606a">剩余输入预算内优先保留新图</text>
+    <rect x="520" y="460" width="260" height="82" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="650" y="496" font-size="19" font-weight="600" fill="#24292f">跳过</text>
+    <text x="650" y="520" font-size="14" font-weight="400" fill="#57606a">无 Visual Input</text>
+    <path d="M240 542 V568 H400" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+    <path d="M650 542 V568 H400" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+    <path d="M400 568 V590" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <rect x="20" y="594" width="760" height="54" rx="7" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="400" y="617" font-size="19" font-weight="600" fill="#28568f">组装模型请求</text>
+    <text x="400" y="637" font-size="14" font-weight="400" fill="#57606a">最终输入预算检查</text>
+  </g>
+</svg>

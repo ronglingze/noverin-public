@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="574" viewBox="0 0 960 574" role="img" aria-labelledby="title desc">
+  <title id="title">混合检索与 Context</title>
+  <desc id="desc">按当前任务从有效记忆和项目 Wiki 检索，BM25 与可选 Embedding 排序，双路使用 RRF，单路使用 BM25，再按预算提供索引并按需读取正文。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="blue" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="240" y="24" width="480" height="72" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="55" font-size="20" font-weight="600" fill="#24292f">当前任务（Query）</text>
+    <text x="480" y="79" font-size="15" font-weight="400" fill="#57606a">项目及共享有效记忆 · 项目 Wiki</text>
+    <path d="M480 100 L480 118" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M252 118 L708 118" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M252 118 L252 145" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M708 118 L708 145" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="48" y="150" width="408" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="252" y="183" font-size="20" font-weight="600" fill="#28568f">BM25</text>
+    <text x="252" y="207" font-size="15" font-weight="400" fill="#57606a">按关键词查找</text>
+    <rect x="504" y="150" width="408" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="708" y="183" font-size="20" font-weight="600" fill="#28568f">Embedding</text>
+    <text x="708" y="207" font-size="15" font-weight="400" fill="#57606a">按含义查找（可选）</text>
+    <path d="M252 230 V254 H360 V277" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M708 230 V254 H600 V277" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="282" width="480" height="78" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="306" font-size="20" font-weight="600" fill="#28568f">检索结果排序</text>
+    <text x="480" y="330" font-size="15" font-weight="400" fill="#57606a">双路可用：RRF 合并排名</text>
+    <text x="480" y="350" font-size="15" font-weight="400" fill="#57606a">Embedding 不可用：仅 BM25</text>
+    <path d="M480 364 L480 389" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="394" width="480" height="70" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="424" font-size="20" font-weight="600" fill="#24292f">Context · 知识索引</text>
+    <text x="480" y="448" font-size="15" font-weight="400" fill="#57606a">核心记忆优先 · 默认 8 条 / 2048 Token</text>
+    <path d="M480 468 L480 491" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="496" width="480" height="52" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="529" font-size="20" font-weight="600" fill="#24292f">需要时调用工具读取正文</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc"><title id="title">串行与并发执行时间轴</title><desc id="desc">三项读取任务分别耗时3秒、1秒、2秒，串行6秒，并发理想3秒。示意非实测。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.5"/></marker></defs><g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif"><rect x="12" y="12" width="936" height="330" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="42" font-size="20" font-weight="600" fill="#334155" text-anchor="start">三个独立任务：A = 3s，B = 1s，C = 2s</text>
+<text x="928" y="42" font-size="13" font-weight="400" fill="#64748b" text-anchor="end">示意数据 · 非实测</text>
+<path d="M480 62 L480 322" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+<text x="32" y="80" font-size="20" font-weight="600" fill="#334155" text-anchor="start">串行执行</text>
+<text x="453" y="80" font-size="18" font-weight="600" fill="#334155" text-anchor="end">总计 6s</text>
+<path d="M83 100 L83 267" stroke="#dbe3ed" stroke-width="1.5" fill="none"/>
+<text x="83" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">0s</text>
+<path d="M141 100 L141 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="141" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">1s</text>
+<path d="M199 100 L199 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="199" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">2s</text>
+<path d="M257 100 L257 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="257" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">3s</text>
+<path d="M315 100 L315 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="315" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">4s</text>
+<path d="M373 100 L373 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="373" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">5s</text>
+<path d="M431 100 L431 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="431" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">6s</text>
+<text x="33" y="138" font-size="17" font-weight="600" fill="#334155" text-anchor="start">A</text>
+<rect x="83" y="116" width="172" height="32" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="170" y="137" font-size="15" font-weight="600" fill="#1e40af" text-anchor="middle">3s</text>
+<text x="33" y="186" font-size="17" font-weight="600" fill="#334155" text-anchor="start">B</text>
+<rect x="257" y="164" width="56" height="32" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="286" y="185" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">1s</text>
+<text x="33" y="234" font-size="17" font-weight="600" fill="#334155" text-anchor="start">C</text>
+<rect x="315" y="212" width="114" height="32" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+<text x="373" y="233" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">2s</text>
+<path d="M83 267 L431 267" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="431" y="315" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">时间</text>
+<text x="504" y="80" font-size="20" font-weight="600" fill="#334155" text-anchor="start">并发执行</text>
+<text x="925" y="80" font-size="18" font-weight="600" fill="#166534" text-anchor="end">理想 3s</text>
+<path d="M555 100 L555 267" stroke="#dbe3ed" stroke-width="1.5" fill="none"/>
+<text x="555" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">0s</text>
+<path d="M613 100 L613 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="613" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">1s</text>
+<path d="M671 100 L671 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="671" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">2s</text>
+<path d="M729 100 L729 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="729" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">3s</text>
+<path d="M787 100 L787 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="787" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">4s</text>
+<path d="M845 100 L845 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="845" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">5s</text>
+<path d="M903 100 L903 267" stroke="#dbe3ed" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="903" y="289" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">6s</text>
+<text x="505" y="138" font-size="17" font-weight="600" fill="#334155" text-anchor="start">A</text>
+<rect x="555" y="116" width="172" height="32" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="642" y="137" font-size="15" font-weight="600" fill="#1e40af" text-anchor="middle">3s</text>
+<text x="505" y="186" font-size="17" font-weight="600" fill="#334155" text-anchor="start">B</text>
+<rect x="555" y="164" width="56" height="32" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="584" y="185" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">1s</text>
+<text x="505" y="234" font-size="17" font-weight="600" fill="#334155" text-anchor="start">C</text>
+<rect x="555" y="212" width="114" height="32" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+<text x="613" y="233" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">2s</text>
+<path d="M555 267 L903 267" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="903" y="315" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">时间</text>
+<text x="480" y="371" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">减少独立工具的等待时间，不是模型推理时间。</text></g></svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" role="img" aria-labelledby="title">
+  <title id="title">渐进式披露与混合工具检索</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="24" y="24" width="912" height="112" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="480" y="54" font-size="20" font-weight="600" fill="#24292f">第一轮 · 模型可见工具（示例）</text>
+    <rect x="48" y="72" width="186" height="40" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="141" y="97.78" font-size="17" font-weight="500" fill="#57606a">read</text>
+    <rect x="274" y="72" width="186" height="40" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="367" y="97.78" font-size="17" font-weight="500" fill="#57606a">ls</text>
+    <rect x="500" y="72" width="186" height="40" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="593" y="97.78" font-size="17" font-weight="500" fill="#57606a">grep</text>
+    <rect x="726" y="72" width="186" height="40" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="819" y="97.78" font-size="17" font-weight="500" fill="#28568f">tool_search</text>
+    <path d="M480 140 V167" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="24" y="172" width="912" height="132" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="204" font-size="21" font-weight="600" fill="#28568f">Tool Search · RRF 融合排名</text>
+    <rect x="48" y="224" width="408" height="52" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="252" y="255.78" font-size="17" font-weight="500" fill="#57606a">BM25 · 关键词检索</text>
+    <rect x="504" y="224" width="408" height="52" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="708" y="255.78" font-size="17" font-weight="500" fill="#57606a">Embedding · 语义检索</text>
+    <path d="M480 308 V335" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="24" y="340" width="912" height="128" rx="8" fill="#f8fafd" stroke="#a6bddb" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="480" y="370" font-size="20" font-weight="600" fill="#24292f">下一轮 · 模型可见工具</text>
+    <rect x="48" y="388" width="132" height="44" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="114" y="415.44" font-size="16" font-weight="500" fill="#57606a">read</text>
+    <rect x="202" y="388" width="132" height="44" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="268" y="415.44" font-size="16" font-weight="500" fill="#57606a">ls</text>
+    <rect x="356" y="388" width="132" height="44" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="422" y="415.44" font-size="16" font-weight="500" fill="#57606a">grep</text>
+    <rect x="510" y="388" width="132" height="44" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="576" y="415.44" font-size="16" font-weight="500" fill="#57606a">tool_search</text>
+    <rect x="664" y="388" width="248" height="44" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="788" y="415.78" font-size="17" font-weight="500" fill="#28568f">evidence_search</text>
+  </g>
+</svg>

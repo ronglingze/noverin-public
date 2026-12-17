@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title">
+<title id="title">Memory 跨 Run 经验复用对照</title>
+<defs><marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+<rect x="36" y="14" width="420" height="45" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="246" y="41.5" font-size="19" font-weight="600" fill="#28568f">full</text>
+<rect x="504" y="14" width="420" height="45" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="714" y="41.5" font-size="19" font-weight="600" fill="#24292f">no-memory</text>
+<rect x="36" y="75" width="420" height="49" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="246" y="104.5" font-size="19" font-weight="600" fill="#24292f">Run 1：查找记录</text>
+<rect x="504" y="75" width="420" height="49" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="714" y="104.5" font-size="19" font-weight="600" fill="#24292f">Run 1：查找记录</text>
+<path d="M246 124 V142" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M714 124 V142" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="36" y="147" width="420" height="48" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="246" y="176" font-size="19" font-weight="600" fill="#28568f">提取并存储经验</text>
+<rect x="504" y="147" width="420" height="48" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="714" y="176" font-size="19" font-weight="600" fill="#24292f">不保留长期经验</text>
+<path d="M246 195 V217" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M714 195 V217" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="36" y="222" width="420" height="64" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="246" y="247" font-size="19" font-weight="600" fill="#28568f">Run 2：检索经验</text><text x="246" y="271" font-size="15" font-weight="400" fill="#57606a">核对更新后的记录</text>
+<rect x="504" y="222" width="420" height="64" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="714" y="247" font-size="19" font-weight="600" fill="#24292f">Run 2：重新探索</text><text x="714" y="271" font-size="15" font-weight="400" fill="#57606a">核对更新后的记录</text>
+<path d="M246 286 V302 H480" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M714 286 V302 H480" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 302 V314" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="200" y="319" width="560" height="27" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="480" y="337.5" font-size="19" font-weight="600" fill="#28568f">比较 Token、调用次数、正确率及学习成本</text>
+</g></svg>

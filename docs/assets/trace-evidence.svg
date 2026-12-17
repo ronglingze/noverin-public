@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="646" viewBox="0 0 960 646" role="img" aria-labelledby="title desc">
+  <title id="title">Trace、Event、Evidence 与 Usage 的关系</title>
+  <desc id="desc">Runtime 产生多个 Event，按顺序组成 Trace。Usage 根据模型相关事件统计，Evidence 单独保存工具执行结果及参数。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="120" y="24" width="400" height="74" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="320" y="54" text-anchor="middle" font-size="23" font-weight="600" fill="#24292f">Runtime</text>
+    <text x="320" y="79" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">Agent Loop · 模型调用与工具执行</text>
+    <path d="M320 102 V137" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="24" y="142" width="592" height="480" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="320" y="176" text-anchor="middle" font-size="24" font-weight="600" fill="#28568f">Trace</text>
+    <text x="320" y="201" text-anchor="middle" font-size="17" font-weight="400" fill="#57606a">多个 Event 按执行顺序组成轨迹</text>
+    <rect x="48" y="224" width="544" height="62" rx="8" fill="#ffffff" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="70" y="260" text-anchor="start" font-size="17" font-weight="400" fill="#57606a">Event 1</text>
+    <text x="338" y="251" text-anchor="middle" font-size="20" font-weight="600" fill="#24292f">Model Request</text>
+    <text x="338" y="272" text-anchor="middle" font-size="15" font-weight="400" fill="#57606a">模型请求</text>
+    <path d="M320 290 V303" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="48" y="308" width="544" height="62" rx="8" fill="#ffffff" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="70" y="344" text-anchor="start" font-size="17" font-weight="400" fill="#57606a">Event 2</text>
+    <text x="338" y="335" text-anchor="middle" font-size="20" font-weight="600" fill="#24292f">Model Reply</text>
+    <text x="338" y="356" text-anchor="middle" font-size="15" font-weight="400" fill="#57606a">模型回复</text>
+    <path d="M320 374 V387" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="48" y="392" width="544" height="62" rx="8" fill="#ffffff" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="70" y="428" text-anchor="start" font-size="17" font-weight="400" fill="#57606a">Event 3</text>
+    <text x="338" y="419" text-anchor="middle" font-size="20" font-weight="600" fill="#24292f">Tool Call</text>
+    <text x="338" y="440" text-anchor="middle" font-size="15" font-weight="400" fill="#57606a">工具调用</text>
+    <path d="M320 458 V471" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="48" y="476" width="544" height="62" rx="8" fill="#ffffff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="70" y="512" text-anchor="start" font-size="17" font-weight="400" fill="#57606a">Event 4</text>
+    <text x="338" y="503" text-anchor="middle" font-size="20" font-weight="600" fill="#24292f">Tool Result</text>
+    <text x="338" y="524" text-anchor="middle" font-size="15" font-weight="400" fill="#57606a">工具结果</text>
+    <text x="320" y="567" text-anchor="middle" font-size="24" font-weight="400" fill="#57606a">⋮</text>
+    <text x="320" y="596" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">后续 Event</text>
+    <rect x="672" y="286" width="264" height="106" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="804" y="316" text-anchor="middle" font-size="23" font-weight="600" fill="#24292f">Usage</text>
+    <text x="804" y="344" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">根据模型相关 Event 统计</text>
+    <text x="804" y="369" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">Token · 模型调用次数</text>
+    <path d="M596 339 H667" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="672" y="454" width="264" height="106" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="804" y="484" text-anchor="middle" font-size="23" font-weight="600" fill="#28568f">Evidence</text>
+    <text x="804" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">单独保存工具结果</text>
+    <text x="804" y="537" text-anchor="middle" font-size="16" font-weight="400" fill="#57606a">参数 · 输出 · 文件修改</text>
+    <path d="M596 507 H667" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+  </g>
+</svg>

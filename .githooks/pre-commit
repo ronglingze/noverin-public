@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+exec "${NOVERIN_CHECK_PYTHON:-python}" -s scripts/check.py commit

@@ -1,0 +1,66 @@
+{
+  "suite": "memory10",
+  "description": "Two fresh conversations per sample; same project, learned knowledge, updated reference",
+  "cases": [
+    {
+      "id": "memory-01",
+      "topic": "Atlas",
+      "record_index": 4,
+      "records": 30
+    },
+    {
+      "id": "memory-02",
+      "topic": "Boreal",
+      "record_index": 19,
+      "records": 30
+    },
+    {
+      "id": "memory-03",
+      "topic": "Cedar",
+      "record_index": 7,
+      "records": 30
+    },
+    {
+      "id": "memory-04",
+      "topic": "Delta",
+      "record_index": 25,
+      "records": 30
+    },
+    {
+      "id": "memory-05",
+      "topic": "Ember",
+      "record_index": 10,
+      "records": 30
+    },
+    {
+      "id": "memory-06",
+      "topic": "Flint",
+      "record_index": 16,
+      "records": 30
+    },
+    {
+      "id": "memory-07",
+      "topic": "Grove",
+      "record_index": 2,
+      "records": 30
+    },
+    {
+      "id": "memory-08",
+      "topic": "Harbor",
+      "record_index": 22,
+      "records": 30
+    },
+    {
+      "id": "memory-09",
+      "topic": "Iris",
+      "record_index": 13,
+      "records": 30
+    },
+    {
+      "id": "memory-10",
+      "topic": "Juniper",
+      "record_index": 28,
+      "records": 30
+    }
+  ]
+}

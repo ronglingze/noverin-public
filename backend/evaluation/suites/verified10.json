@@ -1,0 +1,19 @@
+{
+  "suite": "verified10",
+  "source": "verified50",
+  "selection": "indices 0,5,...,45 of committed Verified50; selected without scores",
+  "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "context_window": 32768,
+  "instance_ids": [
+    "astropy__astropy-14309",
+    "django__django-11099",
+    "django__django-13741",
+    "django__django-14672",
+    "django__django-16139",
+    "django__django-16819",
+    "pydata__xarray-4094",
+    "scikit-learn__scikit-learn-14496",
+    "sphinx-doc__sphinx-9673",
+    "sympy__sympy-16450"
+  ]
+}

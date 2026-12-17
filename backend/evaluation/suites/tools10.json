@@ -1,0 +1,83 @@
+{
+  "suite": "tools10",
+  "description": "Three disclosure, three Code Mode, cold/warm MCP, two independent-read workloads; repeat timing cases three times",
+  "cases": [
+    {
+      "id": "disclosure-1",
+      "kind": "disclosure",
+      "servers": 1,
+      "tools_per_server": 50,
+      "target": 17,
+      "repeat": 1
+    },
+    {
+      "id": "disclosure-2",
+      "kind": "disclosure",
+      "servers": 1,
+      "tools_per_server": 100,
+      "target": 48,
+      "repeat": 1
+    },
+    {
+      "id": "disclosure-3",
+      "kind": "disclosure",
+      "servers": 1,
+      "tools_per_server": 150,
+      "target": 97,
+      "repeat": 1
+    },
+    {
+      "id": "code-1",
+      "kind": "code_mode",
+      "files": 6,
+      "lines": 80,
+      "repeat": 1
+    },
+    {
+      "id": "code-2",
+      "kind": "code_mode",
+      "files": 8,
+      "lines": 100,
+      "repeat": 1
+    },
+    {
+      "id": "code-3",
+      "kind": "code_mode",
+      "files": 10,
+      "lines": 120,
+      "repeat": 1
+    },
+    {
+      "id": "mcp-cold",
+      "kind": "lazy_mcp",
+      "servers": 5,
+      "tools_per_server": 1,
+      "target": 0,
+      "warm": false,
+      "repeat": 3
+    },
+    {
+      "id": "mcp-warm",
+      "kind": "lazy_mcp",
+      "servers": 5,
+      "tools_per_server": 1,
+      "target": 0,
+      "warm": true,
+      "repeat": 3
+    },
+    {
+      "id": "parallel-1",
+      "kind": "parallel",
+      "files": 4,
+      "lines": 4,
+      "repeat": 3
+    },
+    {
+      "id": "parallel-2",
+      "kind": "parallel",
+      "files": 8,
+      "lines": 4,
+      "repeat": 3
+    }
+  ]
+}

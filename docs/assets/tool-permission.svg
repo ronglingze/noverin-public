@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title">
+  <title id="title">工具权限决策</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="240" y="24" width="480" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="51" font-size="20" font-weight="600" fill="#24292f">Tool Call</text>
+    <text x="480" y="75" font-size="15" font-weight="400" fill="#57606a">工具名称 · 参数 · 目标</text>
+    <path d="M480 92 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="240" y="120" width="480" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="147" font-size="20" font-weight="600" fill="#28568f">Permission Policy</text>
+    <text x="480" y="171" font-size="15" font-weight="400" fill="#57606a">默认策略 + 作用域 + 授权规则</text>
+    <path d="M480 188 V208 M180 208 H780" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M180 208 V235" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <path d="M480 208 V235" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <path d="M780 208 V235" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="48" y="240" width="264" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="180" y="267" font-size="20" font-weight="600" fill="#28568f">Allow</text>
+    <text x="180" y="291" font-size="15" font-weight="400" fill="#57606a">直接进入后续校验</text>
+    <rect x="348" y="240" width="264" height="64" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="267" font-size="20" font-weight="600" fill="#28568f">Ask</text>
+    <text x="480" y="291" font-size="15" font-weight="400" fill="#57606a">等待用户审批</text>
+    <rect x="648" y="240" width="264" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="780" y="267" font-size="20" font-weight="600" fill="#24292f">Deny</text>
+    <text x="780" y="291" font-size="15" font-weight="400" fill="#57606a">拒绝执行</text>
+    <path d="M480 308 V328 M366 328 H594" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M366 328 V365" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+    <path d="M594 328 V365" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+    <rect x="266" y="370" width="200" height="56" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="366" y="393" font-size="19" font-weight="600" fill="#28568f">同意</text>
+    <text x="366" y="414" font-size="15" fill="#57606a">后续校验与执行</text>
+    <rect x="494" y="370" width="200" height="56" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="594" y="393" font-size="19" font-weight="600" fill="#24292f">拒绝</text>
+    <text x="594" y="414" font-size="15" fill="#57606a">停止当前调用</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="694" viewBox="0 0 960 694" role="img" aria-labelledby="title desc">
+  <title id="title">两阶段经验学习与记忆复用</title>
+  <desc id="desc">Run 结束后提取经验，与已有记忆整合。重复记忆不再保存，需要新增或修改的内容经过自动或人工审核，生效后供下一次 Run 检索。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="blue" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="240" y="24" width="480" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="51" font-size="20" font-weight="600" fill="#24292f">Run 执行记录</text>
+    <text x="480" y="75" font-size="15" font-weight="400" fill="#57606a">任务目标、工具结果、回复与失败记录</text>
+    <path d="M480 92 L480 117" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="122" width="480" height="66" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="150" font-size="20" font-weight="600" fill="#28568f">① Extraction · 经验提取</text>
+    <text x="480" y="174" font-size="15" font-weight="400" fill="#57606a">提取经验并记录来源</text>
+    <path d="M480 192 L480 217" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="222" width="480" height="66" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="250" font-size="20" font-weight="600" fill="#28568f">② Consolidation · 记忆整合</text>
+    <text x="480" y="274" font-size="15" font-weight="400" fill="#57606a">比较已有记忆 · 重复内容不再保存</text>
+    <path d="M480 292 L480 317" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="240" y="322" width="480" height="66" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="350" font-size="20" font-weight="600" fill="#24292f">审核记忆</text>
+    <text x="480" y="374" font-size="15" font-weight="400" fill="#57606a">检查新增或修改内容的来源与风险</text>
+    <path d="M480 392 L480 410" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M252 410 L708 410" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M252 410 L252 437" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M708 410 L708 437" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="48" y="442" width="408" height="68" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="252" y="471" font-size="20" font-weight="600" fill="#24292f">自动审核</text>
+    <text x="252" y="495" font-size="15" font-weight="400" fill="#57606a">满足条件后生效</text>
+    <rect x="504" y="442" width="408" height="68" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="708" y="471" font-size="20" font-weight="600" fill="#24292f">人工审核</text>
+    <text x="708" y="495" font-size="15" font-weight="400" fill="#57606a">审核通过后生效</text>
+    <path d="M252 514 L252 548 L480 548" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M708 514 L708 548 L480 548" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M480 548 L480 573" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+    <rect x="240" y="578" width="480" height="66" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="606" font-size="20" font-weight="600" fill="#28568f">Active Memory · 有效记忆</text>
+    <text x="480" y="630" font-size="15" font-weight="400" fill="#57606a">下次 Run 开始前检索相关记忆</text>
+    <text x="480" y="665" font-size="15" font-weight="400" fill="#57606a">人工审核未通过的记忆不会进入正常检索。</text>
+  </g>
+</svg>

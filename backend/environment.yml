@@ -1,0 +1,10 @@
+name: noverin
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - ripgrep=15.1.0
+variables:
+  PYTHONNOUSERSITE: "1"
+  PYTHONUTF8: "1"

@@ -1,0 +1,61 @@
+const labels = {
+  read: '读取文件',
+  write: '写入工作区文件',
+  edit: '局部修改文件',
+  ls: '列出目录',
+  grep: '搜索文件内容',
+  find: '查找文件',
+  exec_command: '运行命令',
+  tool_search: '查找并启用工具',
+  time_now: '读取当前时间',
+  memory_propose: '提议长期记忆',
+  publish_artifact: '发布交付物',
+  task_create: '创建任务',
+  wiki_search: '检索 Wiki',
+  wiki_read: '读取 Wiki',
+  web_search: '搜索网页',
+  computer_observe: '观察桌面',
+  computer_click: '点击界面元素',
+  computer_type: '向应用输入文字',
+  computer_key: '发送键盘按键',
+  computer_open_app: '打开应用',
+  computer_focus_app: '切换应用',
+  computer_focus_window: '切换窗口',
+  computer_scroll: '滚动桌面',
+  desktop_snapshot: '读取桌面界面',
+  desktop_find: '查找界面元素',
+  desktop_get: '读取界面元素',
+  desktop_is: '检查元素状态',
+  desktop_click: '点击界面元素',
+  desktop_double_click: '双击元素',
+  desktop_type: '向元素输入文字',
+  desktop_set_value: '设置元素内容',
+  desktop_clear: '清空元素内容',
+  desktop_press: '发送键盘快捷键',
+  desktop_scroll: '滚动界面',
+  desktop_scroll_to: '滚动至元素',
+  desktop_launch: '打开应用',
+  desktop_focus_window: '切换窗口',
+  desktop_screenshot: '截取屏幕',
+  desktop_list_apps: '列出应用',
+  desktop_list_windows: '列出窗口',
+  desktop_list_displays: '列出显示器',
+  desktop_list_surfaces: '列出系统界面',
+  desktop_status: '电脑运行状态',
+  desktop_select: '选择选项',
+  desktop_toggle: '切换开关',
+  desktop_wait: '等待界面状态',
+}
+
+const legacy: Record<string, keyof typeof labels> = {
+  read_file: 'read', write_file: 'write', list_files: 'ls', search_files: 'grep',
+  shell: 'exec_command', shell_execute: 'exec_command', tool_catalog: 'tool_search',
+  remember: 'memory_propose', memory_create: 'memory_propose', get_current_time: 'time_now',
+  artifact_publish: 'publish_artifact', publish_file: 'publish_artifact',
+}
+
+export function toolLabel(name: string) {
+  const unwrapped = name.startsWith('mcp__agent_desktop__') ? name.slice('mcp__agent_desktop__'.length) : name
+  const key = Object.hasOwn(legacy, unwrapped) ? legacy[unwrapped] : unwrapped
+  return Object.hasOwn(labels, key) ? labels[key as keyof typeof labels] : name
+}

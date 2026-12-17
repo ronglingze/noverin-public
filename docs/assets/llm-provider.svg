@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="635" viewBox="0 0 680 450" role="img" aria-labelledby="title desc">
+  <title id="title">模型响应的统一处理流程</title>
+  <desc id="desc">不同服务商的响应经过 LiteLLM 协议适配，由 Noverin 的传输适配层转换为 ModelReply，最终交给 AgentRuntime。箭头表示响应返回方向。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <rect x="16" y="12" width="150" height="48" rx="6" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="91" y="42" font-size="18" font-weight="600" fill="#24292f">OpenAI</text>
+    <path d="M91 60 V83" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="182" y="12" width="150" height="48" rx="6" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="257" y="42" font-size="18" font-weight="600" fill="#24292f">Anthropic</text>
+    <path d="M257 60 V83" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="348" y="12" width="150" height="48" rx="6" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="423" y="42" font-size="18" font-weight="600" fill="#24292f">DeepSeek</text>
+    <path d="M423 60 V83" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="514" y="12" width="150" height="48" rx="6" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="589" y="42" font-size="18" font-weight="600" fill="#24292f">Qwen</text>
+    <path d="M589 60 V83" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M91 83 H589" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+    <path d="M340 83 V104" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <rect x="16" y="107" width="648" height="64" rx="6" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="340" y="133" font-size="21" font-weight="600" fill="#28568f">LiteLLM</text>
+    <text x="340" y="154" font-size="14" fill="#57606a">统一模型调用 · 协议适配 · 流式响应</text>
+    <path d="M340 171 V195" stroke="#94a3b8" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <rect x="16" y="198" width="648" height="154" rx="8" fill="#f6f9fd" stroke="#a6bddb" stroke-dasharray="5 4"/>
+    <text x="340" y="222" font-size="14" fill="#57606a">Noverin 自研模型封装 · LiteLLMTransport 转换</text>
+    <text x="340" y="250" font-size="22" font-weight="600" fill="#24292f">ModelReply</text>
+    <rect x="28" y="267" width="120" height="64" rx="5" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="88" y="291" font-size="14" font-weight="600" fill="#28568f">content</text>
+    <text x="88" y="313" font-size="13" fill="#57606a">文本</text>
+    <rect x="154" y="267" width="120" height="64" rx="5" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="214" y="291" font-size="14" font-weight="600" fill="#28568f">reasoning</text>
+    <text x="214" y="313" font-size="13" fill="#57606a">推理</text>
+    <rect x="280" y="267" width="120" height="64" rx="5" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="340" y="291" font-size="14" font-weight="600" fill="#28568f">tool_calls</text>
+    <text x="340" y="313" font-size="13" fill="#57606a">工具调用</text>
+    <rect x="406" y="267" width="120" height="64" rx="5" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="466" y="291" font-size="14" font-weight="600" fill="#28568f">usage</text>
+    <text x="466" y="313" font-size="13" fill="#57606a">用量</text>
+    <rect x="532" y="267" width="120" height="64" rx="5" fill="#eff5ff" stroke="#7b9ed0"/>
+    <text x="592" y="291" font-size="14" font-weight="600" fill="#28568f">stop_reason</text>
+    <text x="592" y="313" font-size="13" fill="#57606a">结束原因</text>
+    <path d="M340 352 V380" stroke="#94a3b8" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <rect x="16" y="383" width="648" height="55" rx="6" fill="#f6f8fa" stroke="#94a3b8"/>
+    <text x="340" y="406" font-size="20" font-weight="600" fill="#24292f">AgentRuntime</text>
+    <text x="340" y="425" font-size="13" fill="#57606a">只处理统一的模型回复</text>
+  </g>
+</svg>

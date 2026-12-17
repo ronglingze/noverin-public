@@ -1,0 +1,168 @@
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface: #fdfdfc;
+  --rail: #f1f2ef;
+  --panel: #f8f9f6;
+  --input: #fff;
+  --hover: #e9ede9;
+  --line: #dfe4df;
+  --ink: #202b28;
+  --muted: #596762;
+  --accent: #236052;
+  --accent-fg: #fff;
+  --accent-soft: #dcece5;
+  --danger: #a83737;
+  --warning: #81541b;
+  --warning-soft: #fcf3e3;
+  --shadow: 0 16px 48px #1a2b2922, 0 2px 6px #1a2b2910;
+  --radius: 9px;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1c2322;
+  --rail: #171e1d;
+  --panel: #222b29;
+  --input: #25302d;
+  --hover: #2c3835;
+  --line: #35433f;
+  --ink: #e9efec;
+  --muted: #a9b8b1;
+  --accent: #9dd8c2;
+  --accent-fg: #15382c;
+  --accent-soft: #293f37;
+  --danger: #ffaaa1;
+  --warning: #f3cf91;
+  --warning-soft: #3d3427;
+  --shadow: 0 16px 48px #0005, 0 2px 6px #0004;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #1c2322;
+    --rail: #171e1d;
+    --panel: #222b29;
+    --input: #25302d;
+    --hover: #2c3835;
+    --line: #35433f;
+    --ink: #e9efec;
+    --muted: #a9b8b1;
+    --accent: #9dd8c2;
+    --accent-fg: #15382c;
+    --accent-soft: #293f37;
+    --danger: #ffaaa1;
+    --warning: #f3cf91;
+    --warning-soft: #3d3427;
+    --shadow: 0 16px 48px #0005, 0 2px 6px #0004;
+  }
+}
+* { box-sizing: border-box; scrollbar-width: thin; }
+html, body, #root { height: 100%; margin: 0; }
+body { overflow: hidden; color: var(--ink); background: var(--surface); }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { font-weight: 620; letter-spacing: -.015em; }
+p + p { margin-top: .6em; }
+small, .muted, .field-note { color: var(--muted); }
+svg { flex-shrink: 0; vertical-align: middle; }
+a { color: var(--accent); }
+input, select, textarea, button { font: inherit; color: inherit; }
+input:not([type="checkbox"]), select, textarea {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--input);
+}
+input[type="checkbox"], progress { accent-color: var(--accent); }
+textarea { resize: vertical; }
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--input);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+}
+button:hover:not(:disabled), .button:hover { background: var(--hover); }
+button:disabled, select:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent-soft); }
+summary { cursor: pointer; color: inherit; }
+summary::marker { color: var(--muted); }
+.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(.92); }
+.danger, .form-error { color: var(--danger); }
+.confirm-danger { color: var(--danger); border-color: currentColor; }
+code, .mono, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+pre {
+  margin: 8px 0;
+  max-height: 300px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--hover);
+  font-size: .86em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.plain-icon, .plain-button { border-color: transparent; background: transparent; }
+.plain-icon { padding: 5px; min-width: 30px; min-height: 30px; }
+.status { font-size: .9em; white-space: nowrap; color: var(--muted); }
+.status.running, .status.active, .status.completed, .status.approved { color: var(--accent); }
+.status.failed, .status.denied { color: var(--danger); }
+.status.pending, .status.paused, .status.interrupted, .status.restart_required { color: var(--warning); }
+.error-box, .form-error { overflow-wrap: anywhere; }
+.error-box { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--danger); background: var(--panel); }
+.busy, .empty { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px 12px; color: var(--muted); }
+.empty { flex-direction: column; text-align: center; }
+.empty h3 { color: var(--ink); }
+.spin, .busy svg { animation: spin 1.5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin, .busy svg { animation: none; } }
+
+.modal-back {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #111f1a65;
+}
+.modal, .command-palette {
+  display: grid;
+  gap: 13px;
+  width: min(100%, 500px);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.native-dialog:not([open]) { display: none; }
+.native-dialog { width: min(calc(100% - 40px), 500px); color: var(--ink); }
+.native-dialog::backdrop { background: #111f1a65; }
+.modal-form { display: grid; gap: 13px; min-width: 0; }
+.modal h2 { font-size: 19px; }
+.modal label { display: grid; gap: 5px; }
+.modal-actions, .row-actions, .inline-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.modal-actions { justify-content: flex-end; margin-top: 4px; }
+.confirm-dialog { width: min(calc(100% - 40px), 440px); }
+.confirm-dialog p { color: var(--muted); }
+.project-workspace-chooser { display: flex; gap: 7px; margin-top: 5px; }
+.project-workspace-chooser input { flex: 1; }
+.project-workspace-chooser button { flex-shrink: 0; }
+.project-workspace-note { margin-top: 7px; font-size: 12px; color: var(--muted); }
+.workbench-tabs { flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.tab-trigger, .segmented button { padding: 5px 8px; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
+.tab-trigger[data-state="active"], .segmented button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }

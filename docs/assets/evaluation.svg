@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="326" viewBox="0 0 960 326" role="img" aria-labelledby="title">
+<title id="title">Noverin 三类评测体系</title>
+<defs><marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+<rect x="300" y="16" width="360" height="54" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="480" y="48" font-size="19" font-weight="600" fill="#28568f">Noverin Evaluation</text>
+<path d="M480 70 V94 H172" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 94 H788" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 94 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M480 94 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M788 94 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="120" width="280" height="72" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="172" y="149" font-size="19" font-weight="600" fill="#28568f">整体评测</text><text x="172" y="173" font-size="15" font-weight="400" fill="#57606a">整体任务表现</text>
+<path d="M172 192 V216" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="221" width="280" height="87" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="172" y="245.5" font-size="19" font-weight="600" fill="#24292f">SWE-bench / OSWorld</text><text x="172" y="269.5" font-size="15" font-weight="400" fill="#57606a">Full Harness vs ReAct</text><text x="172" y="293.5" font-size="15" font-weight="400" fill="#57606a">解决率 · Token · 耗时</text>
+<rect x="340" y="120" width="280" height="72" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="480" y="149" font-size="19" font-weight="600" fill="#28568f">核心消融</text><text x="480" y="173" font-size="15" font-weight="400" fill="#57606a">优化机制收益</text>
+<path d="M480 192 V216" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="340" y="221" width="280" height="87" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="480" y="245.5" font-size="19" font-weight="600" fill="#24292f">Context / Memory / Tools</text><text x="480" y="269.5" font-size="15" font-weight="400" fill="#57606a">full vs no-module</text><text x="480" y="293.5" font-size="15" font-weight="400" fill="#57606a">直接收益 · 任务质量</text>
+<rect x="648" y="120" width="280" height="72" rx="7" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/><text x="788" y="149" font-size="19" font-weight="600" fill="#28568f">专项能力验证</text><text x="788" y="173" font-size="15" font-weight="400" fill="#57606a">系统可靠性</text>
+<path d="M788 192 V216" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="648" y="221" width="280" height="87" rx="7" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/><text x="788" y="245.5" font-size="19" font-weight="600" fill="#24292f">Permission / Checkpoint</text><text x="788" y="269.5" font-size="15" font-weight="400" fill="#57606a">Budget / Trace / MCP</text><text x="788" y="293.5" font-size="15" font-weight="400" fill="#57606a">现有集成测试</text>
+</g></svg>

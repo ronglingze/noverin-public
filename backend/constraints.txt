@@ -1,0 +1,36 @@
+# Direct dependency baseline (Python 3.12).
+# Runtime/evaluation versions observed in the Windows test environment.
+# Test/check versions follow the declared extras.
+# Not a resolved transitive lock: install and run pip check.
+fastapi==0.116.1
+uvicorn==0.35.0
+httpx==0.28.1
+aiosqlite==0.22.1
+pydantic==2.11.7
+python-dotenv==1.2.4
+PyYAML==6.0.4
+croniter==3.0.4
+sqlalchemy==2.1.9
+alembic==1.20.1
+tiktoken==0.11.0
+jsonschema==4.26.0
+referencing==0.37.0
+pathspec==0.12.1
+pydantic-monty==1.6.0
+litellm==1.108.17
+openai==3.60.0
+ddgs==9.16.1
+tavily-python==0.8.5
+keyring==25.7.0
+pywin32==311
+datasets==5.2.0
+numpy==2.5.5
+swebench==5.0.2
+docker==7.1.0
+filelock==3.32.7
+Pillow==11.0.0
+fastembed==0.9.1
+pytest==8.4.2
+pytest-asyncio==0.26.0
+ruff==0.15.0
+mypy==1.19.1

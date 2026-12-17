@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+  <title id="title">Sandbox 进程隔离</title>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="240" y="24" width="480" height="64" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="480" y="51" font-size="20" font-weight="600" fill="#24292f">Shell / MCP Server</text>
+    <text x="480" y="75" font-size="15" font-weight="400" fill="#57606a">准备启动子进程</text>
+    <path d="M480 92 V115" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="96" y="120" width="768" height="72" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="480" y="151" font-size="20" font-weight="600" fill="#28568f">SandboxSupervisor</text>
+    <text x="480" y="175" font-size="15" font-weight="400" fill="#57606a">文件系统策略 · 网络策略 · 工作目录</text>
+    <path d="M480 196 V218 M252 218 H708" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M252 218 V254" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <path d="M708 218 V254" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="48" y="259" width="408" height="76" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="252" y="292" font-size="20" font-weight="600" fill="#28568f">策略可执行</text>
+    <text x="252" y="316" font-size="15" font-weight="400" fill="#57606a">按要求隔离或显式允许宿主机</text>
+    <rect x="504" y="259" width="408" height="76" rx="8" fill="#f6f8fa" stroke="#a1afc0" stroke-width="1.5"/>
+    <text x="708" y="292" font-size="20" font-weight="600" fill="#24292f">隔离不可用</text>
+    <text x="708" y="316" font-size="15" font-weight="400" fill="#57606a">拒绝启动，不降级</text>
+    <path d="M252 339 V364" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
+    <rect x="48" y="374" width="408" height="38" rx="8" fill="#eff5ff" stroke="#7b9ed0" stroke-width="1.5"/>
+    <text x="252" y="400" font-size="20" font-weight="600" fill="#28568f">启动子进程</text>
+  </g>
+</svg>

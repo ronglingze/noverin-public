@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="208" viewBox="0 0 960 208" role="img" aria-labelledby="title desc">
+<title id="title">滚动摘要与近期历史</title><desc id="desc">旧摘要与旧历史合并生成新摘要，保留系统提示和近期消息，释放输入空间。</desc>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <g font-size="16" font-weight="600" fill="#24292f"><text x="12" y="42">压缩前</text><text x="12" y="158">压缩后</text></g>
+  <rect x="92" y="12" width="146" height="48" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="244" y="12" width="128" height="48" rx="7" fill="#eff5ff" stroke="#5484c9"/>
+  <rect x="378" y="12" width="304" height="48" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="688" y="12" width="260" height="48" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-size="16" font-weight="500" text-anchor="middle" fill="#24292f"><text x="165" y="42">System</text><text x="308" y="42">旧摘要</text><text x="530" y="42">旧历史</text><text x="818" y="42">近期消息</text></g>
+  <path d="M244 66 V73 H682 V66 M463 73 V84" stroke="#94a3b8" stroke-width="1.4" fill="none"/>
+  <text x="463" y="105" font-size="15" fill="#28568f" text-anchor="middle" font-weight="600">LLM 滚动摘要</text>
+  <path d="M463 111 V121 M458 116 L463 121 L468 116" stroke="#94a3b8" stroke-width="1.4" fill="none"/>
+  <rect x="92" y="128" width="146" height="48" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="244" y="128" width="190" height="48" rx="7" fill="#28568f"/>
+  <rect x="440" y="128" width="260" height="48" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="706" y="128" width="242" height="48" rx="7" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <g font-size="16" font-weight="500" text-anchor="middle"><text x="165" y="158" fill="#24292f">System</text><text x="339" y="158" fill="#fff">新摘要</text><text x="570" y="158" fill="#24292f">近期消息</text><text x="827" y="158" fill="#57606a">释放空间</text></g>
+  <text x="570" y="197" font-size="13" text-anchor="middle" fill="#57606a">默认保留约 20k Token，小窗口动态缩减</text>
+</g></svg>

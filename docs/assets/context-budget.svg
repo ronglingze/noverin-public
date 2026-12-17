@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="190" viewBox="0 0 960 190" role="img" aria-labelledby="title desc">
+<title id="title">Context Window 预算</title>
+<desc id="desc">128000 Token 窗口，预留8192输出，输入上限119808，后台压缩阈值89856，同步压缩阈值107827。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <text x="20" y="24" font-size="19" font-weight="600" fill="#24292f">Context Window · 128,000 Token</text>
+  <rect x="20" y="45" width="920" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M28 45 H666 V91 H28 Q20 91 20 83 V53 Q20 45 28 45 Z" fill="#eff5ff" stroke="#5484c9"/>
+  <path d="M666 45 H795 V91 H666 Z" fill="#dce9fa" stroke="#5484c9"/>
+  <path d="M795 45 H881 V91 H795 Z" fill="#e4e9ef" stroke="#d0d7de"/>
+  <path d="M881 45 H932 Q940 45 940 53 V83 Q940 91 932 91 H881 Z" fill="#28568f"/>
+  <text x="343" y="74" text-anchor="middle" font-size="19" font-weight="600" fill="#28568f">消息 · 工具声明 · 临时指令</text>
+  <text x="730.5" y="73" text-anchor="middle" font-size="14" fill="#28568f">后台压缩区</text>
+  <text x="838" y="73" text-anchor="middle" font-size="13" fill="#57606a">缓冲</text>
+  <text x="910.5" y="73" text-anchor="middle" font-size="13" fill="#ffffff">输出</text>
+  <path d="M666 39 V101 M795 39 V126" stroke="#5484c9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="656" y="118" text-anchor="end" font-size="15" font-weight="600" fill="#28568f">75% · 89,856</text>
+  <text x="785" y="143" text-anchor="end" font-size="15" font-weight="600" fill="#28568f">90% · 107,827</text>
+  <text x="940" y="118" text-anchor="end" font-size="14" fill="#57606a">预留 8,192</text>
+  <path d="M20 152 V160 H881 V152" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="450.5" y="182" text-anchor="middle" font-size="14" fill="#57606a">输入上限 119,808（含截图）</text>
+</g>
+</svg>
