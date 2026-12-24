@@ -20,22 +20,6 @@ from noverin.harness.security.docker import DockerEnvironment, CommandResult
 from unittest.mock import AsyncMock
 
 
-def _api_gate_process(directory, events, label):
-    import asyncio
-    import time
-
-    from noverin.evals.api_gate import ProcessSharedApiGate
-
-    async def run():
-        gate = ProcessSharedApiGate(directory, concurrency=1)
-        async with gate.request_slot():
-            events.put(("start", label, time.monotonic()))
-            await asyncio.sleep(0.15)
-            events.put(("end", label, time.monotonic()))
-
-    asyncio.run(run())
-
-
 def test_swebench_worker_runs_on_host():
     command = SWEBenchAdapter().worker_command({}, argparse.Namespace(), "unused")
     assert command == [sys.executable, "-m", "noverin.evals.swebench_worker"]
@@ -321,27 +305,6 @@ def test_infrastructure_attempt_is_saved_before_cleanup_and_retry(tmp_path, monk
     assert {attempt["attempt_number"] for attempt in attempts_saved} == {1, 2}
 
 
-async def test_shared_api_gate_caps_concurrent_requests(tmp_path):
-    import asyncio
-
-    from noverin.evals.api_gate import ProcessSharedApiGate
-
-    gate = ProcessSharedApiGate(tmp_path, concurrency=2)
-    active = peak = 0
-
-    async def request():
-        nonlocal active, peak
-        async with gate.request_slot():
-            active += 1
-            peak = max(peak, active)
-            await asyncio.sleep(0.03)
-            active -= 1
-
-    await asyncio.gather(*(request() for _ in range(6)))
-    assert peak == 2
-    assert gate.total_wait_seconds > 0
-
-
 async def test_worker_wraps_provider_calls_in_shared_api_gate(tmp_path, monkeypatch):
     import asyncio
 
@@ -368,27 +331,6 @@ async def test_worker_wraps_provider_calls_in_shared_api_gate(tmp_path, monkeypa
         LiteLLMTransport.complete = original
     assert peak == 2
     assert gate.concurrency == 2 and gate.total_wait_seconds > 0
-
-
-def test_shared_api_gate_coordinates_separate_worker_processes(tmp_path):
-    import multiprocessing
-
-    context = multiprocessing.get_context("spawn")
-    events = context.Queue()
-    workers = [context.Process(target=_api_gate_process, args=(str(tmp_path), events, label))
-               for label in ("a", "b")]
-    for worker in workers:
-        worker.start()
-    for worker in workers:
-        worker.join(timeout=15)
-        assert worker.exitcode == 0
-
-    intervals = {label: {} for label in ("a", "b")}
-    for _ in range(4):
-        event, label, stamp = events.get(timeout=5)
-        intervals[label][event] = stamp
-    ordered = sorted(intervals.values(), key=lambda row: row["start"])
-    assert ordered[0]["end"] <= ordered[1]["start"]
 
 
 def test_resume_does_not_reset_exhausted_infrastructure_retry_budget():

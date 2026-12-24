@@ -18,10 +18,13 @@ ReAct 是一种让模型交替决策、调用工具、观察结果的执行方�
 | --- | --- |
 | 上下文膨胀 | [动态预算、异步混合式压缩与裁剪](docs/04-context.md) |
 | 任务中断与工具副作用 | [检查点（Checkpoint）与工具日志](docs/08-checkpoint.md) |
+| 同类工具连续失败 | [从失败样例选择纠错提示，配对回归通过后才允许启用](docs/12-prompt-rsi.md) |
 | 工具声明过多、中间结果膨胀、Server 启动与串行等待 | [Tools 四项机制：渐进式披露、Code Mode、Lazy Loading MCP、并行工具调用](docs/07-tools.md) |
 | 工具权限与连接故障 | [工具调度](docs/07-tools.md) · [自研 MCP Client](docs/07-tools.md#12-mcp-client外部工具接入) |
 | 跨会话知识复用与污染 | [长期记忆（Memory）、项目知识（Wiki）与操作指南（Skill）](docs/05-memory.md) |
 | 执行过程与结果难以核实 | [执行轨迹（Trace）与证据（Evidence）](docs/09-trace.md) |
+
+在 6 道受控工具任务上，DeepSeek Flash 取得工具证据并按要求作答的任务数从 1 道增至 6 道。另用 20 条人工标注查询评测记忆检索，词法检索的宏平均 Recall@3 为 82.5%。[实验方法与局限](docs/12-prompt-rsi.md)说明了样本构成和复现步骤。
 
 Electron + React 构建桌面前端，Python 后端（Host）负责执行任务，SQLite 数据库负责数据持久化。模型调用复用 LiteLLM，文件工具复用 Pi Tools、搜索复用 ripgrep、桌面操作复用 agent-desktop。[Runtime 源码](backend/src/noverin/harness/runtime.py) · [工具清单](docs/tool-reference.md)
 

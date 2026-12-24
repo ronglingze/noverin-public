@@ -31,6 +31,8 @@ Usage 分别统计主模型、摘要、记忆和 Skill 学习等辅助模型的�
 
 例如，评估 Context 压缩时，可以通过执行记录查看压缩前后的 Token 数、摘要模型的消耗和等待时间，判断压缩是否节省资源。具体指标见 [Evaluation](11-evaluation.md)。
 
+排查重复失败时，用 `tool_failure_guidance` 定位提示触发的步骤与工具类别。`tool_failure_guidance_count` 只统计触发次数。判断提示是否有效，还要核对后续工具证据和最终答案，或[按任务比较两次官方评分](12-prompt-rsi.md)。
+
 源码：[Event](../backend/src/noverin/harness/observability/events.py) · [Trace](../backend/src/noverin/harness/observability/trace.py) · [Evidence](../backend/src/noverin/harness/observability/evidence.py) · [Usage](../backend/src/noverin/harness/observability/usage.py)。
 
 ---

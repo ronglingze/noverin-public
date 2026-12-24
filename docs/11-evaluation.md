@@ -38,6 +38,8 @@ Noverin 与 ReAct 基线在相同模型、工具集和执行预算下比较，�
 
 这组结果来自跨 Run 消融：先在一个 Run 中沉淀可复用经验，再在后续 Run 中处理相关任务；比较完整 Memory 与关闭 Memory 的表现。它衡量经验复用减少重复探索的效果，不代表模型参数训练或模型推理速度提升。
 
+单独测试检索时，用 20 条人工标注查询搜索 24 条文档知识。SQLite 词法检索的宏平均 Recall@1 / @3 / @5 为 60.0% / 82.5% / 82.5%。例如一条查询有两条相关知识，前三名只找到一条，该查询的 Recall@3 就是 0.5。每条查询等权。
+
 ### 2.3 Tools Engineering
 
 **Code Mode 工具结果估算 Token 量降低约 42.0%。**
@@ -56,6 +58,12 @@ Noverin 与 ReAct 基线在相同模型、工具集和执行预算下比较，�
 
 100 个故障注入场景分为可恢复和不安全两类。系统的目标不是让所有中断都自动续跑，而是只恢复能够确认安全的状态。
 
+### 2.5 Prompt 修订与回归
+
+在发现集上根据重复失败选择预先审核的提示，用留出题检查新增规则的收益，并逐题检查原先做对的任务。DeepSeek Flash 在留出题上的下一步决策从 6/12 提高到 12/12，正常对照保持 6/6。
+
+无选项任务还要求模型真正调用测试工具、得到证据并按要求回复。首次测试两组均为 1/6。修订收尾提示后，在同一组任务上重测得到 1/6 → 6/6。这 6 题属于开发回归集。详见[实验步骤、验收条件和局限](12-prompt-rsi.md)。
+
 ## 3. 面试时必须区分的指标
 
 1. **官方得分与内部估算：** SWE-bench 和 OSWorld 使用官方评分；Context、视觉 Token 和工具结果 Token 是本地估算指标。
@@ -72,6 +80,8 @@ Noverin 与 ReAct 基线在相同模型、工具集和执行预算下比较，�
 - [任务指标汇总](../backend/src/noverin/evals/report.py)
 - [OSWorld 任务与阶段评分](../backend/src/noverin/evals/osworld2.py)
 - [Memory / Tools 微型评测](../backend/src/noverin/evals/micro.py)
+- [记忆检索 Recall@K](../backend/src/noverin/evals/memory_recall.py)
+- [逐题评分对比](../backend/src/noverin/evals/badcases.py) · [Prompt 修订与回归](../backend/src/noverin/evals/prompt_rsi.py)
 - [上下文请求组装](../backend/src/noverin/harness/context/request.py)
 - [视觉 Token 估算与卸载](../backend/src/noverin/harness/context/vision.py)
 

@@ -135,9 +135,10 @@ class ToolDispatcher:
                         run_id, call["arguments"], call["id"], mode=mode, dispatch_child=dispatch_child,
                     )
                 else:
-                    if call["name"] in self.REPLAYABLE and self.record_recovery_intent is not None:
+                    record_intent = self.record_recovery_intent
+                    if call["name"] in self.REPLAYABLE and record_intent is not None:
                         async def persist_intent(intent: dict) -> None:
-                            await self.record_recovery_intent(run_id, step, call["id"], intent)
+                            await record_intent(run_id, step, call["id"], intent)
                         output = await self.runner.execute(
                             run_id, call["name"], call["arguments"], call["id"], mode=mode,
                             recovery_intent=persist_intent,

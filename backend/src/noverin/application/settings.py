@@ -13,6 +13,7 @@ from ..api.settings import ExecutionSettings, ExecutionSettingsResult
 from ..config import Settings, ablation_overrides
 from ..database.repositories.settings import SettingsRepository
 from ..database.session import Database
+from ..harness.policy import active_guidance
 from ..llm.client import ModelClient
 from .secrets import SecretStore
 from .extensions.mcp_settings import McpSettings
@@ -97,6 +98,8 @@ class SettingsService:
             "memory_enabled", "memory_retrieval", "memory_extraction", "memory_review_mode", "memory_consolidation", "memory_top_k", "memory_tokens", "memory_trace_chars", "memory_vector_candidates", "memory_min_similarity", "memory_skill_learning",
         )})
         config.update(ablation_overrides(self.defaults.ablation))
+        if config["provider"] == "deepseek" and config.get("api_style", "chat_completions") == "chat_completions":
+            config["recovery_prompt_rules"] = active_guidance(self.defaults.data_dir, config["model"], config["base_url"])
         return {**config, "ablation": self.defaults.ablation, "versions": versions, "roles": roles}
 
 

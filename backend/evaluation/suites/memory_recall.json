@@ -1,0 +1,196 @@
+{
+  "suite": "memory_recall",
+  "description": "Project facts condensed from Noverin public documentation. Queries and relevance labels are manually authored for retrieval evaluation and contain no user logs. Each relevant ID identifies a record needed to answer the question.",
+  "records": [
+    {
+      "id": "windows",
+      "source": "README.md",
+      "title": "Windows 本地启动",
+      "summary": "Electron 开发环境依赖 Python 3.12、Node.js 22.x 和 npm。",
+      "content": "激活 Conda 环境，运行 scripts/setup.ps1，在 frontend 执行 npm ci，设置 NOVERIN_PYTHON 后运行 npm run electron:dev。"
+    },
+    {
+      "id": "mac",
+      "source": "README.md",
+      "title": "macOS 本地启动",
+      "summary": "使用 Conda、Node.js 22.x 和 npm 安装桌面版。",
+      "content": "执行 bash scripts/setup.sh runtime，复制 .env.example 为 .env，用 ./start.sh 启动，用 ./stop.sh 停止。"
+    },
+    {
+      "id": "docker",
+      "source": "README.md",
+      "title": "Docker 浏览器版",
+      "summary": "配置 NOVERIN_HOST_TOKEN 作为浏览器连接 Host 的访问密钥。",
+      "content": "运行 ./start.sh docker，打开 http://127.0.0.1:8765 并输入访问密钥。Windows 可执行 docker compose up -d --build。"
+    },
+    {
+      "id": "remote",
+      "source": "README.md",
+      "title": "Electron 连接远程 Host",
+      "summary": "设置 NOVERIN_REMOTE_URL 和服务端相同的 NOVERIN_HOST_TOKEN。",
+      "content": "使用 HTTPS 或回环隧道，Host 显式允许对应主机名和页面来源。"
+    },
+    {
+      "id": "budget",
+      "source": "docs/04-context.md",
+      "title": "Context Window 输入预算",
+      "summary": "预留模型输出空间，再基于剩余的输入上限计算压缩阈值。",
+      "content": "默认后台压缩阈值为输入上限的 75%，同步压缩阈值为 90%。工具声明、动态指令和截图也占输入预算。"
+    },
+    {
+      "id": "progressive",
+      "source": "docs/04-context.md",
+      "title": "渐进式摘要与 Prefix Cache",
+      "summary": "保留旧摘要，追加新增历史的摘要有利于复用前缀缓存。",
+      "content": "滚动摘要会改写旧文本，严格渐进式的摘要则可能随历史持续增长。"
+    },
+    {
+      "id": "background",
+      "source": "docs/04-context.md",
+      "title": "异步压缩的候选摘要",
+      "summary": "后台任务处理固定快照，不直接改写实时消息和检查点。",
+      "content": "下一轮核对原消息与候选摘要，再拼接新增消息。启用累计主模型 Token 硬预算时禁用后台压缩。"
+    },
+    {
+      "id": "memory-index",
+      "source": "docs/05-memory.md",
+      "title": "Memory 和 Wiki 索引预算",
+      "summary": "优先放入核心记忆，默认最多提供 8 条知识索引、2048 Token。",
+      "content": "需要正文时分别调用 memory_read 和 wiki_read，避免把整份知识库塞进上下文。"
+    },
+    {
+      "id": "memory-rank",
+      "source": "docs/05-memory.md",
+      "title": "长期记忆的混合检索",
+      "summary": "用 RRF 融合 BM25 与 Embedding 语义向量的排名。",
+      "content": "关键词检索使用 SQLite FTS5。未配置 Embedding 或服务出错时，混合检索退回 BM25。"
+    },
+    {
+      "id": "memory-review",
+      "source": "docs/05-memory.md",
+      "title": "记忆审核与生效",
+      "summary": "普通低风险记忆满足证据要求可以自动生效，核心记忆需要人工审核。",
+      "content": "用户长期偏好属于 Core Memory。只有 active 状态进入常规检索，审核不保证事实正确。"
+    },
+    {
+      "id": "skill",
+      "source": "docs/05-memory.md",
+      "title": "Skill Learning 与程序性记忆",
+      "summary": "从多个已完成且非计划模式的 Run 提取相似的成功工具流程。",
+      "content": "流程至少有两个有效步骤，重复出现后才可审核。用户审核并安装后，模型可用 skill_read 读取操作说明。"
+    },
+    {
+      "id": "consolidation",
+      "source": "docs/05-memory.md",
+      "title": "记忆提取与整合",
+      "summary": "Reflection 根据执行轨迹提取带有来源证据的候选，Maintenance 按需判断新增或更新。",
+      "content": "与已有记忆比较，使用精确匹配和 Jaccard 相似度等方法去重。更新已生效的内容时先保留旧版本。"
+    },
+    {
+      "id": "tool-search",
+      "source": "docs/07-tools.md",
+      "title": "工具的渐进式披露",
+      "summary": "调用 tool_search 激活工具，下一轮才提供完整 Schema。",
+      "content": "优先匹配工具名称和别名，然后用 BM25 和 Embedding 检索并通过 RRF 融合。激活工具不授予操作权限。"
+    },
+    {
+      "id": "mcp-cache",
+      "source": "docs/07-tools.md",
+      "title": "Lazy Loading 与 MCP 目录缓存",
+      "summary": "按需启动 MCP Server 并通过 tools/list 校验目录。",
+      "content": "同一工作区的普通工具目录可缓存 5 分钟，桌面工具列表不跨 Run 缓存。"
+    },
+    {
+      "id": "mcp-errors",
+      "source": "docs/07-tools.md",
+      "title": "MCP 超时和断线",
+      "summary": "尝试重启 Server，原调用标记为 uncertain，禁止自动重放。",
+      "content": "外部操作可能已经完成。工具错误或协议错误只返回错误，不自动重启服务。"
+    },
+    {
+      "id": "code-mode",
+      "source": "docs/07-tools.md",
+      "title": "Code Mode 的执行限制",
+      "summary": "execute_code 使用 Monty 运行受限的 Python，通过 call_tool 串行调用只读工具。",
+      "content": "脚本无法直接写文件，禁止 Shell 和桌面操作。最终 JSON 返回给模型，子调用分别记录证据。"
+    },
+    {
+      "id": "parallel",
+      "source": "docs/07-tools.md",
+      "title": "工作区只读工具的并行调用",
+      "summary": "同轮全是 read、ls、grep、find 时最多并发 4 个任务。",
+      "content": "通过 asyncio 信号量限制并发，按原调用顺序保存结果。包含写操作的批次逐个执行。"
+    },
+    {
+      "id": "desktop-approval",
+      "source": "docs/07-tools.md",
+      "title": "桌面操作的应用授权",
+      "summary": "Run App 允许在本次任务复用部分授权。快捷键和敏感控件仍需单次审批。",
+      "content": "操作前核对窗口与进程身份，不能只看应用名称。"
+    },
+    {
+      "id": "takeover",
+      "source": "docs/07-tools.md",
+      "title": "人工接管桌面",
+      "summary": "用户暂停 Agent 后会取消待审批请求并保存执行进度。",
+      "content": "继续任务时重新观察目标窗口。操作结果不确定时先检查，再决定是否重试。"
+    },
+    {
+      "id": "checkpoint",
+      "source": "docs/08-checkpoint.md",
+      "title": "Checkpoint 与任务状态",
+      "summary": "检查点包含消息、下一步、累计 Token、已激活工具和工作区身份。",
+      "content": "工具结果、会话消息和更新后的检查点在同一事务内保存，每个 Run 只保留最新一份。"
+    },
+    {
+      "id": "idempotency",
+      "source": "docs/08-checkpoint.md",
+      "title": "工具执行日志与幂等键",
+      "summary": "按原始 run_id、step 和 call_id 标识调用，SQLite 原子登记防止重复执行。",
+      "content": "已开始且结果未知的调用拒绝重发。已成功的 write 和 edit 可复用不超过 256 KiB 的结果。"
+    },
+    {
+      "id": "recovery",
+      "source": "docs/08-checkpoint.md",
+      "title": "中断后的安全恢复",
+      "summary": "新建 Run 继承已保存的执行进度与工具结果，副作用不确定时暂停恢复。",
+      "content": "文件修改后崩溃，如果无法判断写入是否完成，需要用户确认。前端断线本身不代表后端中断。"
+    },
+    {
+      "id": "evidence",
+      "source": "docs/09-trace.md",
+      "title": "Trace 与 Evidence",
+      "summary": "Trace 按顺序保存事件，Evidence 单独保存工具实际返回的证据。",
+      "content": "用输出、错误、耗时、参数和文件变更核实操作是否成功。前端重新连接后可以找回遗漏的事件。"
+    },
+    {
+      "id": "usage",
+      "source": "docs/09-trace.md",
+      "title": "Usage 与模型用量",
+      "summary": "主模型、摘要、记忆和 Skill 学习的 Token 消耗分别统计。",
+      "content": "provider_total 只计当前 Run 已记录的总用量，后台学习尚未结束时数值可能不完整。"
+    }
+  ],
+  "cases": [
+    {"id": "q01", "query": "Windows 上第一次运行 Electron 需要哪些准备？", "relevant": ["windows"]},
+    {"id": "q02", "query": "How do I start and stop Noverin on macOS?", "relevant": ["mac"]},
+    {"id": "q03", "query": "浏览器版和远程桌面客户端的 NOVERIN_HOST_TOKEN 分别怎么配？", "relevant": ["docker", "remote"]},
+    {"id": "q04", "query": "上下文快满了，什么时候后台压缩，什么时候改成同步？", "relevant": ["budget"]},
+    {"id": "q05", "query": "Which summary strategy helps preserve the prefix cache?", "relevant": ["progressive"]},
+    {"id": "q06", "query": "开启 Token 硬预算后，为什么不再异步生成摘要？", "relevant": ["background"]},
+    {"id": "q07", "query": "跨会话能看到几条知识，去哪里读全文？", "relevant": ["memory-index"]},
+    {"id": "q08", "query": "没有 Embedding 服务，之前存的经验还能查到吗？", "relevant": ["memory-rank"]},
+    {"id": "q09", "query": "记忆和工具搜索都是怎样合并 BM25 与向量排名的？", "relevant": ["memory-rank", "tool-search"]},
+    {"id": "q10", "query": "系统能擅自更改我长期使用的偏好吗？", "relevant": ["memory-review"]},
+    {"id": "q11", "query": "How do repeated tool workflows become a Skill?", "relevant": ["skill"]},
+    {"id": "q12", "query": "更新旧记忆时如何去重，哪些内容仍需人工审核？", "relevant": ["consolidation", "memory-review"]},
+    {"id": "q13", "query": "为什么调用 tool_search 后要等下一轮才有完整工具定义？", "relevant": ["tool-search"]},
+    {"id": "q14", "query": "MCP Server 断开后会自动再发一次刚才的请求吗？", "relevant": ["mcp-errors"]},
+    {"id": "q15", "query": "Can execute_code run the same read calls in parallel as the normal tool batch?", "relevant": ["code-mode", "parallel"]},
+    {"id": "q16", "query": "我临时接手电脑再交还给助手，要重新看一遍窗口吗？", "relevant": ["takeover"]},
+    {"id": "q17", "query": "Run App 授权后为什么按快捷键还要审批？", "relevant": ["desktop-approval"]},
+    {"id": "q18", "query": "崩溃恢复时，怎么根据工具日志判断文件会不会被重复写入？", "relevant": ["idempotency", "recovery"]},
+    {"id": "q19", "query": "What does a Checkpoint persist between steps?", "relevant": ["checkpoint"]},
+    {"id": "q20", "query": "如何从 Trace 核实文件变更，并查到这次任务的模型用量？", "relevant": ["evidence", "usage"]}
+  ]
+}

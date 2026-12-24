@@ -167,7 +167,7 @@ class WorkspaceFiles:
         parts = path.relative_to(root).parts
         if not parts:
             raise ValueError("Path must be a regular file")
-        if os.name == "nt":
+        if sys.platform == "win32":
             if path.resolve() != path:
                 raise ValueError("File target changed")
             if create:
@@ -239,7 +239,7 @@ class WorkspaceFiles:
             with os.fdopen(descriptor, "wb") as stream:
                 stream.write(content)
                 stream.flush()
-                if before is not None and parent is not None:
+                if sys.platform != "win32" and before is not None and parent is not None:
                     os.fchmod(stream.fileno(), stat.S_IMODE(before.st_mode) & 0o777)
                 os.fsync(stream.fileno())
             if path.parent.resolve() != path.parent or (

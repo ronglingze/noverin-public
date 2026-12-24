@@ -138,6 +138,7 @@ def attach_desktop_screenshot(
             excluded[ref] = "image_read_error"
             continue
         detail = "original" if provider == "deepseek" else "low"
+        blocks: list[dict[str, Any]]
         if provider == "anthropic":
             blocks = [
                 {"type": "text", "text": image_caption},

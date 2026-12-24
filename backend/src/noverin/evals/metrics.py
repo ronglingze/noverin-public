@@ -11,6 +11,7 @@ from typing import Any
 # Additive task metrics; OSWorld sums phases, report averages tasks.
 # Missing observations remain None rather than being treated as zero.
 ABLATION_METRICS = (
+    "tool_failure_guidance_count",
     "model_requests", "context_limit_hits", "context_prepare_seconds", "prepared_input_tokens_estimated",
     "tool_schema_tokens_estimated", "tool_result_input_tokens_estimated",
     "compaction_before_tokens", "compaction_after_tokens", "summary_model_tokens", "summary_model_seconds",
@@ -44,6 +45,7 @@ def ablation_metrics(events: list[dict], contexts: list[dict], usage: dict) -> d
     sizes = [c["prepared_input_tokens"] for c in contexts if isinstance(c.get("prepared_input_tokens"), int)]
     return {
         "model_requests": sum(e.get("type") == "model_request" for e in events),
+        "tool_failure_guidance_count": sum(e.get("type") == "tool_failure_guidance" for e in events),
         "context_prepare_seconds": _sum_observed(context_events, "context_prepare_seconds"),
         "prepared_input_tokens_estimated": _sum_observed(contexts, "prepared_input_tokens"),
         "mean_request_input_tokens_estimated": mean(sizes) if sizes else None,

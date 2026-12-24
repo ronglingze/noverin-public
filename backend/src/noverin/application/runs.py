@@ -175,10 +175,15 @@ class RunMethods:
                 except (TypeError, ValueError):
                     result = None
             if result is None and entry["name"] in JOURNALED_READS and status in {"started", "uncertain", "succeeded"}:
-                status = "failed"
+                # Losing a replay payload does not change a confirmed read's execution status.
+                # A later write may have invalidated its contents, so still ask for a fresh read.
+                succeeded = status == "succeeded"
+                if not succeeded:
+                    status = "failed"
+                notice = "The previous read result was not saved. Repeat the read if it is still needed."
                 result = {
-                    "output": "", "success": False,
-                    "error": "The previous read result was not saved. Repeat the read if it is still needed.",
+                    "output": notice if succeeded else "", "success": succeeded,
+                    "error": None if succeeded else notice,
                     "duration_ms": 0, "file_change": None,
                     "plan_task_id": None, "uncertain": False,
                 }
@@ -566,6 +571,7 @@ class RunMethods:
             compaction_policy=CompactionPolicy.from_snapshot(model_config),
             parallel_tools=model_config.get("ablation") not in {"no-tools", "no-parallel-tools"},
             stop_on_repeated_tool_calls=self._stop_on_repeated_tool_calls,
+            recovery_prompt_rules=tuple(model_config.get("recovery_prompt_rules", ())),
             tool_episode_ended=self._tool_episode_ended,
             summarize=lambda source, previous: self._summarize_context(source, previous, run=run),
             trace=RuntimeTrace(

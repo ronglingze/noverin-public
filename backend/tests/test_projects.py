@@ -75,8 +75,12 @@ async def test_concurrent_project_creation_cannot_bind_same_workspace(tmp_path):
 
 @pytest.mark.asyncio
 async def test_initial_revision_constraints_and_reopen(tmp_path):
+    from pathlib import Path
+
+    from alembic.script import ScriptDirectory
     from sqlalchemy.exc import IntegrityError
 
+    from noverin.database import migrations
     from noverin.database.base import Base
 
     path = tmp_path / "noverin.db"
@@ -95,7 +99,8 @@ async def test_initial_revision_constraints_and_reopen(tmp_path):
     reopened = Database(path)
     await reopened.initialize()
     async with reopened.engine.connect() as connection:
-        assert (await connection.exec_driver_sql("SELECT version_num FROM alembic_version")).scalar_one() == "0003"
+        head = ScriptDirectory(str(Path(migrations.__file__).parent)).get_current_head()
+        assert (await connection.exec_driver_sql("SELECT version_num FROM alembic_version")).scalar_one() == head
         assert (await connection.exec_driver_sql("PRAGMA integrity_check")).scalar_one() == "ok"
         names = (await connection.exec_driver_sql("SELECT name FROM sqlite_master WHERE type='table'")).scalars()
         assert set(Base.metadata.tables) <= set(names)

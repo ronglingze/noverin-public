@@ -32,6 +32,7 @@ Noverin 是我开发的一个本地桌面 Agent，主要面向代码修改、文
 | 06 | [Checkpoint 与恢复](08-checkpoint.md) | 中断后如何判断能否恢复，如何避免重复副作用？ |
 | 07 | [Trace 与 Evidence](09-trace.md) | 如何记录执行过程、工具结果和 Token 用量？ |
 | 08 | [评测与指标](11-evaluation.md) | 简历中的结果如何计算？哪些是官方分数，哪些是估算指标？ |
+| 09 | [从失败样例到 Prompt 回归](12-prompt-rsi.md) | 如何验证修订修复了失败样例，又保住原来能做对的题？ |
 
 [Task 与 Automation](10-automation.md) 是跨 Run 任务管理和定时触发扩展，了解整体架构后再阅读即可。
 
@@ -46,6 +47,8 @@ Noverin 是我开发的一个本地桌面 Agent，主要面向代码修改、文
 | Context | 峰值文本上下文 Token 估算量 | 降低 33.8% |
 | Context | OSWorld 离线重放累计视觉 Token 估算量 | 降低 86.2% |
 | Memory | 跨 Run 消融第二轮平均工具调用次数 / 任务耗时 | 分别降低 82.1% / 61.4% |
+| Memory | 20 条标注查询的词法检索宏平均 Recall@3 | 82.5% |
+| Prompt 回归 | 6 道受控无选项工具任务，要求证据和精确作答 | 1/6 → 6/6（开发回归集） |
 | Tools | Code Mode 工具结果估算 Token 量 | 降低约 42.0% |
 
 ## 学习时抓住四个问题

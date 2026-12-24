@@ -39,6 +39,8 @@ coverage/
 
 # Application runtime data
 /backend/.noverin/
+recovery-prompt.json
+/local-results/
 /backend/workspace/
 
 # Local logs, editor settings, and operating system files
@@ -63,6 +65,8 @@ Thumbs.db
 !/backend/evaluation/suites/offline50.json
 !/backend/evaluation/suites/verified10.json
 !/backend/evaluation/suites/memory10.json
+!/backend/evaluation/suites/memory_recall.json
+!/backend/evaluation/suites/prompt_recovery.json
 !/backend/evaluation/suites/tools10.json
 
 # Local benchmark dependencies and generated files

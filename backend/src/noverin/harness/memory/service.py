@@ -231,8 +231,9 @@ class MemoryService:
                         reason = "invalid_source_runs"
                         break
             user_support = False
-            tool_support = False
-            successful_tool = False
+            episodic = memory.get("memory_kind") == "episodic"
+            success_steps: dict[str, int] = {}
+            verify_after: dict[str, int] = {}
             if not reason:
                 for run_id in user_runs:
                     message = await self.repository.source_user_message(run_id, session)
@@ -250,23 +251,41 @@ class MemoryService:
                         reason = "invalid_event_source"
                         break
                     result = event.get("tool_result") or {}
-                    if event.get("type") != "tool_result" or ref["run_id"] != current_run:
+                    if event.get("type") != "tool_result":
                         continue
                     name = str(result.get("tool_name") or "")
+                    current = ref["run_id"] == current_run
+                    step = 0
+                    if episodic:
+                        step = event.get("step", 0)
+                        if result.get("outcome") == "uncertain":
+                            reason = "uncertain_tool_outcome"
+                            break
+                        if (not is_observation_tool(name) or type(step) is not int or step < 1
+                                or not isinstance(result.get("success"), bool)):
+                            reason = "insufficient_current_evidence"
+                            break
+                        # Citations may be reordered. Parallel results share a step, and
+                        # previous Runs' step numbers are not comparable to this Run's.
+                        if not result["success"] or (not current and not memory.get("supersedes_id")):
+                            verify_after[name] = max(verify_after.get(name, 0), step if current else 0)
+                    if not current or result.get("success") is not True:
+                        continue
                     output = "\n".join(str(result.get(key) or "") for key in ("output", "error")).strip()
                     if (not is_observation_tool(name)
                             or result.get("outcome") == "uncertain" or not output
-                            or any(scan_knowledge(output).values()) or not isinstance(result.get("success"), bool)):
+                            or any(scan_knowledge(output).values())):
                         continue
-                    tool_support = True
-                    successful_tool = successful_tool or result["success"] is True
+                    success_steps[name] = max(success_steps.get(name, 0), step)
             if not reason:
-                if memory.get("core_key"):
-                    supported = user_support
-                elif memory.get("memory_kind") == "episodic":
-                    supported = tool_support
+                if memory.get("core_key") and not user_support:
+                    supported = False
+                elif episodic:
+                    supported = bool(success_steps) and all(
+                        success_steps.get(name, 0) > step for name, step in verify_after.items()
+                    )
                 else:
-                    supported = user_support or successful_tool
+                    supported = user_support or bool(success_steps)
                 if not supported:
                     reason = "insufficient_current_evidence"
         if reason:

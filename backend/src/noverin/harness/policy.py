@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 
@@ -90,6 +91,51 @@ class RunBudget:
         }
 
 
+# Only these static instructions can enter the system prompt. Tool names,
+# arguments and error strings are untrusted, even when they look like advice.
+FAILURE_GUIDANCE = {
+    "workspace_read": "Check the file location or generation status with ls, find or a related manifest.",
+    "command": "Inspect a relevant status, log or project configuration with a read-only check.",
+}
+PROMPT_VERSION = 2
+
+
+def failure_instruction(kind: str) -> str:
+    return (
+        "Two consecutive tool rounds failed. A third identical call is blocked before execution, "
+        "even for a transient error. Do not disguise a retry by changing irrelevant parameters. "
+        f"{FAILURE_GUIDANCE[kind]} If the evidence already supports a different direct solution, use it. "
+        "Respect permissions and stop if no safe alternative exists."
+    )
+
+
+def active_guidance(data_dir: Path, model: str, base_url: str) -> list[str]:
+    """Pin tested rule IDs at Run creation. Never load arbitrary prompt text from disk."""
+    try:
+        state = json.loads((data_dir / "recovery-prompt.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if (not isinstance(state, dict) or state.get("version") != PROMPT_VERSION
+            or state.get("model") != model or state.get("endpoint") != base_url.rstrip("/")):
+        return []
+    rules = state.get("rules")
+    if not isinstance(rules, list) or not all(isinstance(k, str) and k in FAILURE_GUIDANCE for k in rules):
+        return []
+    return sorted(set(rules))
+
+
+def _failure_kind(name: str, error: str) -> str | None:
+    if error.startswith(("Denied by permission policy", "Tool is forbidden by policy", "approval_denied",
+                         "Not executed:", "Duplicate tool invocation", "Tool invocation identity conflicts")):
+        return None
+    if error.startswith(("Invalid tool input", "Tool arguments must be a JSON object", "Model output was truncated",
+                         "Tool was not available", "Use the MCP tool name supplied")):
+        return None
+    if name in {"read", "ls", "grep", "find"}:
+        return "workspace_read"
+    return "command" if name == "exec_command" else None
+
+
 class RepeatedToolCallGuard:
     """连续多轮发起相同工具调用时停止，防止 Agent 原地打转。"""
 
@@ -98,8 +144,10 @@ class RepeatedToolCallGuard:
         self._last_signature: str | None = None
         self._count = 0
         self._failure_streaks: dict[tuple[str, str], int] = {}
+        self._last_kind: str | None = None
+        self._kind_streak = 0
 
-    def record_failures(self, failures: set[tuple[str, str]]) -> None:
+    def record_failures(self, failures: set[tuple[str, str]], *, allow_guidance: bool = True) -> str | None:
         # Compare outcomes across model steps, even when the model changes the arguments.
         self._failure_streaks = {failure: self._failure_streaks.get(failure, 0) + 1 for failure in failures}
         for (name, error), count in sorted(self._failure_streaks.items()):
@@ -108,6 +156,13 @@ class RepeatedToolCallGuard:
                     f"{name} failed in {count} consecutive tool rounds: {error}",
                     stop_reason="repeated_tool_failure",
                 )
+        # Changing paths or parameters can change the error text. Use a broader
+        # category only for advice, never for terminating a run.
+        kinds = {_failure_kind(name, error) for name, error in failures} if allow_guidance else set()
+        kind = kinds.pop() if len(kinds) == 1 else None
+        self._kind_streak = self._kind_streak + 1 if kind == self._last_kind else 1
+        self._last_kind = kind
+        return kind if self._kind_streak == 2 else None
 
     def observe(self, calls: list[dict[str, Any]]) -> None:
         normalized: list[dict[str, Any]] = [

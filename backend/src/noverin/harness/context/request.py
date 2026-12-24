@@ -14,6 +14,14 @@ FINAL_INSTRUCTION = {
         "State what is incomplete or unverified. Do not call tools."
     ),
 }
+RECOVERY_FINAL_INSTRUCTION = {
+    "role": "system",
+    "content": (
+        "No more tool calls. If an authorized source already supplies the requested answer, "
+        "return exactly the user's requested format, without a recap or commentary. "
+        "Otherwise state what remains unverified. Never invent missing results."
+    ),
+}
 
 
 def compact_recap(manager: ContextManager, messages: list[dict], input_budget: int) -> list[dict]:
@@ -47,6 +55,7 @@ async def prepare_request(
     force_final: bool, summarizer: Summarizer | None,
     initial_context: ContextDecision | None,
     dynamic_instruction: str | None = None,
+    after_recovery: bool = False,
     configured_window: int | None = None,
     prepare_image: Callable[[list[dict], int], tuple[dict | None, int]] | None = None,
     background: BackgroundCompaction | None = None,
@@ -60,8 +69,9 @@ async def prepare_request(
         [{"role": "system", "content": dynamic_instruction}] if dynamic_instruction else []
     )
     dynamic_instruction_tokens = sum(estimator.count_message(item) for item in dynamic_instruction_messages)
+    final_instruction = RECOVERY_FINAL_INSTRUCTION if after_recovery else FINAL_INSTRUCTION
     if force_final:
-        dynamic_instruction_tokens += estimator.count_message(FINAL_INSTRUCTION)
+        dynamic_instruction_tokens += estimator.count_message(final_instruction)
     original_messages = messages
     background_applied = False
     background_wait_ms = 0
@@ -84,7 +94,7 @@ async def prepare_request(
     system_message, *context_data = separate_context_messages(step_context.messages[0])
     request_messages = [system_message, *dynamic_instruction_messages, *context_data, *step_context.messages[1:]]
     if force_final:
-        request_messages.append(FINAL_INSTRUCTION)
+        request_messages.append(final_instruction)
     system_tokens = sum(estimator.count_message(item) for item in request_messages if item.get("role") == "system")
     tool_tokens = sum(estimator.count_message(item) for item in request_messages if item.get("role") == "tool")
     history_tokens = sum(

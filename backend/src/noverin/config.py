@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -44,10 +44,10 @@ def _path(name: str, default: Path) -> Path:
 class Settings:
     """集中读取环境配置；数据目录与工作目录可分别覆盖。"""
 
-    provider: str = os.getenv("NOVERIN_PROVIDER", "openai")
-    model: str = os.getenv("NOVERIN_MODEL", "gpt-4.1-mini")
-    api_key: str = os.getenv("NOVERIN_API_KEY", "")
-    base_url: str = os.getenv("NOVERIN_BASE_URL", "https://api.openai.com/v1")
+    provider: str = field(default_factory=lambda: os.getenv("NOVERIN_PROVIDER", "openai"))
+    model: str = field(default_factory=lambda: os.getenv("NOVERIN_MODEL", "gpt-4.1-mini"))
+    api_key: str = field(default_factory=lambda: os.getenv("NOVERIN_API_KEY", ""), repr=False)
+    base_url: str = field(default_factory=lambda: os.getenv("NOVERIN_BASE_URL", "https://api.openai.com/v1"))
     search_provider: str = os.getenv("NOVERIN_SEARCH_PROVIDER", "auto")
     tavily_api_key: str = os.getenv("NOVERIN_TAVILY_API_KEY", "")
     http_allow_private_network: bool = os.getenv("NOVERIN_HTTP_ALLOW_PRIVATE_NETWORK", "false").lower() == "true"

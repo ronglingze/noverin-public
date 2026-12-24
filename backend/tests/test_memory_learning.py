@@ -110,7 +110,7 @@ async def test_context_topk_budget_and_scope(store):
     assert not any(context.values()) and stats["tokens"] == 0
 
 
-async def new_run(db, project, run_id, status, success, output):
+async def new_run(db, project, run_id, status, success, output, *, tool="exec_command", outcome=None):
     stamp = now()
     run = {"id": run_id, "project_id": project, "conversation_id": None, "status": status,
            "user_message": "Fix Python environment", "created_at": stamp, "updated_at": stamp,
@@ -118,8 +118,8 @@ async def new_run(db, project, run_id, status, success, output):
     async with db.write_transaction() as tx:
         await RunRepository.insert(tx, run)
         event = await RunEventRepository(db).append(tx, run, "tool_result",
-            {"step": 1, "tool_result": {"tool_name": "exec_command", "tool_call_id": run_id,
-             "success": success, "output": output}}, validate=lambda value: value)
+            {"step": 1, "tool_result": {"tool_name": tool, "tool_call_id": run_id,
+             "success": success, "output": output, "outcome": outcome}}, validate=lambda value: value)
     return run, event
 
 
@@ -194,7 +194,8 @@ def test_trace_does_not_include_model_requests_or_secrets():
 
 @pytest.mark.parametrize(("mode", "kind", "core", "review_required", "success", "expected"), [
     ("manual", "episodic", None, False, False, "candidate"),
-    ("selective", "episodic", None, False, False, "active"),
+    ("selective", "episodic", None, False, False, "candidate"),
+    ("automatic", "episodic", None, False, False, "candidate"),
     ("selective", "semantic", None, False, True, "active"),
     ("selective", "semantic", None, False, False, "candidate"),
     ("selective", "semantic", "interpreter", False, True, "candidate"),
@@ -241,21 +242,66 @@ async def test_selective_protects_human_reviewed_revision(store):
     assert (await memory.get(original["id"], touch=False))["status"] == "active"
 
 
+def auto_episode(content, *events):
+    return AsyncMock(return_value=dumps({"memories": [{"kind": "episodic", "title": "Python environment",
+        "summary": "Check interpreter", "content": content, "applicability": "Python projects",
+        "review_required": False, "refs": [event["event_id"] for event in events]}]}))
+
+
+@pytest.mark.parametrize(("step", "tool", "outcome", "expected"), [
+    (1, "exec_command", None, "candidate"),
+    (2, "read", None, "candidate"),
+    (2, "exec_command", "uncertain", "candidate"),
+    (2, "exec_command", None, "active"),
+])
+async def test_episode_needs_later_success_from_same_tool(store, step, tool, outcome, expected):
+    db, a, _, _ = store
+    memory = MemoryService(db, project_id=a)
+    run, failed = await new_run(db, a, "episode", "completed", False, "Wrong interpreter", outcome=outcome)
+    async with db.write_transaction() as tx:
+        verified = await RunEventRepository(db).append(tx, run, "tool_result",
+            {"step": step, "tool_result": {"tool_name": tool, "tool_call_id": "verify",
+             "success": True, "output": "Interpreter verified"}}, validate=lambda value: value)
+    # The model's citation order is deliberately different from the trace.
+    item, = await MemoryLearner(memory).learn(
+        run=run, final_text="Done", events=[failed, verified], policy=MemoryPolicy(review_mode="automatic"),
+        extract=auto_episode("Verify interpreter", verified, failed),
+    )
+    assert item["status"] == expected
+    assert bool(await memory.repository.search("interpreter")) == (expected == "active")
+    if outcome:
+        assert item["auto_review"]["reason"] == "uncertain_tool_outcome"
+
+
+@pytest.mark.parametrize(("tool", "expected"), [("exec_command", "active"), ("read", "candidate")])
+async def test_cross_run_candidate_needs_current_success_from_same_tool(store, tool, expected):
+    db, a, _, _ = store
+    memory = MemoryService(db, project_id=a)
+    learner = MemoryLearner(memory)
+    run, failed = await new_run(db, a, "failed", "failed", False, "Wrong interpreter")
+    draft, = await learner.learn(run=run, final_text="", events=[failed], policy=MemoryPolicy(),
+        extract=auto_episode("Verify interpreter", failed))
+    assert draft["status"] == "candidate"
+    assert draft["auto_review"]["reason"] == "insufficient_current_evidence"
+    run2, verified = await new_run(db, a, "followup", "completed", True, "Interpreter verified", tool=tool)
+    revised, = await learner.learn(run=run2, final_text="Done", events=[verified], policy=MemoryPolicy(),
+        extract=auto_episode("Verify interpreter", verified))
+    assert revised["id"] == draft["id"] and revised["status"] == expected
+    assert set(revised["source_run_ids"]) == {"failed", "followup"}
+    assert bool(await memory.repository.search("interpreter")) == (expected == "active")
+
+
 async def test_automatic_revision_keeps_lineage(store):
     db, a, _, _ = store
     memory = MemoryService(db, project_id=a)
     learner = MemoryLearner(memory)
-    run, event = await new_run(db, a, "auto1", "failed", False, "Wrong interpreter")
-    def payload(ref, content):
-        return dumps({"memories": [{"kind": "episodic", "title": "Python environment",
-            "summary": "Check interpreter", "content": content, "applicability": "Python projects",
-            "review_required": False, "refs": [ref]}]})
+    run, event = await new_run(db, a, "auto1", "completed", True, "Interpreter located")
     first, = await learner.learn(run=run, final_text="", events=[event], policy=MemoryPolicy(),
-        extract=AsyncMock(return_value=payload(event["event_id"], "Wrong interpreter")))
+        extract=auto_episode("Locate interpreter", event))
     assert first["status"] == "active"
     run2, event2 = await new_run(db, a, "auto2", "completed", True, "Interpreter verified")
     second, = await learner.learn(run=run2, final_text="", events=[event2], policy=MemoryPolicy(),
-        extract=AsyncMock(return_value=payload(event2["event_id"], "Verify interpreter")),
+        extract=auto_episode("Verify interpreter", event2),
         consolidate=AsyncMock(return_value=dumps({"action": "revise", "target_id": first["id"],
             "title": "Python environment", "summary": "Check interpreter",
             "content": "Verify interpreter before retrying.", "review_required": False})))

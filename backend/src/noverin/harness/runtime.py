@@ -11,7 +11,7 @@ from .context.background import BackgroundCompaction
 from .context.compaction import DEFAULT_HYBRID_COMPACTION_POLICY, CompactionPolicy
 from .context.manager import ContextDecision, ContextManager, Summarizer
 from .context.request import compact_recap, prepare_request
-from .policy import BudgetDecision, RepeatedToolCallGuard, RunBudget, RuntimePolicyError
+from .policy import FAILURE_GUIDANCE, BudgetDecision, RepeatedToolCallGuard, RunBudget, RuntimePolicyError, failure_instruction
 from .state.checkpoint import checkpoint_state
 from .state.models import RunState
 from .state.recovery import CHECKPOINTABLE_READS
@@ -39,6 +39,7 @@ class AgentRuntime:
         compaction_policy: CompactionPolicy = DEFAULT_HYBRID_COMPACTION_POLICY,
         parallel_tools: bool = True,
         stop_on_repeated_tool_calls: bool = True,
+        recovery_prompt_rules: tuple[str, ...] = (),
         tool_episode_ended: Callable[[], bool] | None = None,
     ):
         self.model, self.tools, self.context_manager, self.run_budget = model, tools, context, budget
@@ -50,6 +51,7 @@ class AgentRuntime:
         self.desktop_pause_pending, self.desktop_pause_boundary = desktop_pause_pending, desktop_pause_boundary
         self.parallel_tools = parallel_tools
         self.stop_on_repeated_tool_calls = stop_on_repeated_tool_calls
+        self.recovery_prompt_rules = frozenset(recovery_prompt_rules).intersection(FAILURE_GUIDANCE)
         self.tool_episode_ended = tool_episode_ended
         self.compaction_policy = (compaction_policy if background_compaction is None else
                                   replace(compaction_policy, asynchronous=background_compaction))
@@ -73,11 +75,15 @@ class AgentRuntime:
         budget_warning_emitted = False
         desktop_instruction = None
         repeated_calls = RepeatedToolCallGuard()
+        pending_guidance: str | None = None
+        after_recovery = False
         unresolved_calls: set[tuple[str, str]] = set()
         # 每轮固定按“预算检查 → 上下文准备 → 模型调用 → 工具执行 → 检查点”推进。
         for steps in range(state.next_step, self.max_steps + 2):
             if self.desktop_pause_boundary and await self.desktop_pause_boundary():
                 repeated_calls = RepeatedToolCallGuard()
+                pending_guidance = None
+                after_recovery = False
                 state.messages.append({
                     "role": "system",
                     "content": "Desktop control resumed after manual takeover. Observe the current target window before "
@@ -113,6 +119,11 @@ class AgentRuntime:
             }
             if desktop_tools and desktop_instruction is None:
                 desktop_instruction = await self.load_desktop_skill()
+            guidance, pending_guidance = pending_guidance, None
+            instruction = desktop_instruction if desktop_tools else None
+            if guidance and guidance in self.recovery_prompt_rules and not force_final:
+                advice = failure_instruction(guidance)
+                instruction = f"{instruction}\n{advice}" if instruction else advice
             context_started = time.perf_counter()
             use_recap = self.compaction_policy.enabled and force_final and remaining is not None
             if not use_recap:
@@ -120,7 +131,7 @@ class AgentRuntime:
                     self.context_manager, state.messages, provider=self.provider, model_name=self.model_name,
                     tool_definitions=[*base_tools, *provider_tools], force_final=force_final, summarizer=self.summarize,
                     initial_context=context_decision if steps == state.next_step else None,
-                    dynamic_instruction=desktop_instruction if desktop_tools else None,
+                    dynamic_instruction=instruction, after_recovery=after_recovery,
                     configured_window=self.configured_window, prepare_image=self.prepare_image,
                     background=background if not force_final and remaining is None else None,
                     policy=self.compaction_policy,
@@ -161,6 +172,11 @@ class AgentRuntime:
             context_prepare_seconds = time.perf_counter() - context_started
             if budget.should_finalize:
                 await self._record_budget(run, steps, "run_budget_finalizing", budget)
+            if guidance and guidance in self.recovery_prompt_rules and not force_final:
+                after_recovery = True
+                await self.trace.record(
+                    run, "tool_failure_guidance", step=steps, failure_kind=guidance, consecutive_rounds=2,
+                )
             await self.trace.record(
                 run, "context_prepared", step=steps, provider=self.provider, model=self.model_name,
                 message=None, tool_call=None, tool_result=None, usage=None, context=context,
@@ -275,9 +291,14 @@ class AgentRuntime:
                     (call["name"], result.error or "Tool failed")
                     for call, result in zip(reply.tool_calls, results, strict=True)
                 }
-            repeated_calls.record_failures(
+            pending_guidance = repeated_calls.record_failures(
                 {failure for failure in failures if not desktop_tool(failure[0])}
                 if not self.desktop_pause_pending() else set(),
+                allow_guidance=(
+                    self.stop_on_repeated_tool_calls and not unresolved_calls
+                    and not any(result.uncertain for result in results)
+                    and not any(desktop_tool(name) for name, _ in failures)
+                ),
             )
         raise RuntimePolicyError(
             f"Maximum step limit ({self.max_steps}) reached",

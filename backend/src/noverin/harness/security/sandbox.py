@@ -35,7 +35,7 @@ async def _output_tail(stream: asyncio.StreamReader, limit: int = 40_000) -> tup
 
 def signal_process_group(process: asyncio.subprocess.Process, *, force: bool) -> None:
     try:
-        if os.name != "nt":
+        if sys.platform != "win32":
             os.killpg(process.pid, signal.SIGKILL if force else signal.SIGTERM)
         elif process.returncode is None:
             process.kill() if force else process.terminate()
