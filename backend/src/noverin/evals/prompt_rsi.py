@@ -152,15 +152,21 @@ def apply_revision(settings: Settings, report: dict) -> bool:
     return True
 
 
+class EvaluationBudgetExceeded(ValueError):
+    """Stop before dispatching a request that cannot fit the remaining allowance."""
+
+
 class FlashDecisions:
     """Bounded requests for synthetic tasks only. No automatic retries or saved responses."""
 
-    def __init__(self, settings: Settings, client: httpx.Client):
+    def __init__(self, settings: Settings, client: httpx.Client, *,
+                 max_requests: int = 80, max_tokens: int = 120_000):
         if (settings.provider != "deepseek"
                 or settings.base_url.rstrip("/") not in ("https://api.deepseek.com", "https://api.deepseek.com/v1")
                 or settings.model != "deepseek-flash" or not settings.api_key):
             raise ValueError("Configure deepseek-flash at the official DeepSeek endpoint")
         self.settings, self.client = settings, client
+        self.max_requests, self.max_tokens = max_requests, max_tokens
         self.requests = self.tokens = 0
 
     def __call__(self, system: str, question: str) -> str:
@@ -170,8 +176,8 @@ class FlashDecisions:
     def complete(self, messages: list[dict], tools: list[dict], output_limit: int) -> dict:
         # UTF-8 bytes give a conservative input estimate plus framing and output allowance.
         reserve = len(json.dumps([messages, tools]).encode()) + output_limit + 256
-        if self.requests >= 80 or self.tokens + reserve > 120_000:
-            raise ValueError("Evaluation budget exhausted")
+        if self.requests >= self.max_requests or self.tokens + reserve > self.max_tokens:
+            raise EvaluationBudgetExceeded("Evaluation budget exhausted")
         self.requests += 1
         response = self.client.post(self.settings.base_url.rstrip("/") + "/chat/completions",
             headers={"Authorization": f"Bearer {self.settings.api_key}"}, json={
@@ -181,7 +187,12 @@ class FlashDecisions:
             })
         response.raise_for_status()
         payload = response.json()
-        self.tokens += int(payload["usage"]["total_tokens"])
+        used = payload["usage"]["total_tokens"]
+        if type(used) is not int or used <= 0:
+            raise ValueError("Invalid provider usage")
+        self.tokens += used
+        if self.tokens > self.max_tokens:
+            raise EvaluationBudgetExceeded("Evaluation budget exhausted")
         return payload["choices"][0]["message"]
 
 

@@ -48,6 +48,7 @@ from ..database.repositories.conversations import ConversationRepository
 from ..database.repositories.runs import RunRepository
 from ..llm.client import ModelClient
 from ..util import dumps, loads, now, uid
+from .evolution import guidance, release
 from .projects import ProjectService
 from .run_followup import process_completed_run
 
@@ -341,7 +342,12 @@ class RunMethods:
         title = title_from_first_message(text) if initial_message else None
         title_changed = False
         async with self.db.write_transaction() as transaction:
-            run["config_json"] = dumps(extra.get("snapshot") or await self.setting_service.resolve(project_id, cid, transaction))
+            snapshot = extra.get("snapshot")
+            if snapshot is None:
+                snapshot = await self.setting_service.resolve(project_id, cid, transaction)
+                if mode == "normal" and (package := release(self.settings.data_dir, project_id, snapshot, current=True)):
+                    snapshot["evolution_id"] = package.digest
+            run["config_json"] = dumps(snapshot)
             await RunRepository.insert(transaction, run)
             if initial_message and cid:
                 title_changed = await ConversationRepository.append_message(
@@ -621,10 +627,19 @@ class RunMethods:
         knowledge_context, knowledge_stats = await self.knowledge.context_knowledge(
             run["project_id"], wiki, run["user_message"], memory_policy, self.context_manager.estimator.count_text,
         )
+        package = release(self.settings.data_dir, run["project_id"], model_config)
+        if package:
+            await package.add_notes(knowledge_context, knowledge_stats, run["user_message"],
+                                    memory_policy, self.context_manager.estimator.count_text)
         await self._event(run, "memory_retrieval", memory=knowledge_stats,
                           memory_retrieval_seconds=time.perf_counter() - memory_started)
         prepared_history = build_model_history(history, provider=model_config["provider"])
         base_system_prompt = system_prompt(run["mode"])
+        skills = await self.extensions.skills_for_project(run["project_id"], workspace)
+        if package:
+            skills = package.skills(skills)
+            if package.version["prompt"]:
+                base_system_prompt += "\n\n" + guidance(package.version, [])
         decision = await self.context_manager.prepare_conversation_context(
             conversation_id=run["conversation_id"],
             history=prepared_history,
@@ -634,7 +649,7 @@ class RunMethods:
             policy=CompactionPolicy.from_snapshot(model_config),
             **knowledge_context,
             task_context=await self.task_service.active_context(run["conversation_id"], run_id=run["id"], project_id=run["project_id"], default_project_id=self.default_project_id),
-            skill_catalog=skill_catalog(await self.extensions.skills_for_project(run["project_id"], workspace)),
+            skill_catalog=skill_catalog(skills),
             summarizer=lambda source, previous: self._summarize_context(source, previous, run=run),
         )
         return RunState(decision.messages), decision

@@ -33,6 +33,7 @@ Noverin 是我开发的一个本地桌面 Agent，主要面向代码修改、文
 | 07 | [Trace 与 Evidence](09-trace.md) | 如何记录执行过程、工具结果和 Token 用量？ |
 | 08 | [评测与指标](11-evaluation.md) | 简历中的结果如何计算？哪些是官方分数，哪些是估算指标？ |
 | 09 | [从失败样例到 Prompt 回归](12-prompt-rsi.md) | 如何验证修订修复了失败样例，又保住原来能做对的题？ |
+| 10 | [离线自优化](13-offline-evolution.md) | 如何从成功和失败中修订经验？为什么总分提高后仍可能拒绝发布？ |
 
 [Task 与 Automation](10-automation.md) 是跨 Run 任务管理和定时触发扩展，了解整体架构后再阅读即可。
 

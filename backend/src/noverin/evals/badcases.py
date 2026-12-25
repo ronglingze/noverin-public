@@ -120,6 +120,16 @@ def _load(metrics: Path, official: Path | None) -> tuple[dict, dict, dict]:
     return cases, summary, profile
 
 
+def score_change(before: float | None, after: float | None) -> str:
+    if before is None or after is None:
+        return "unpaired"
+    if after > before:
+        return "improved"
+    if after < before:
+        return "regressed"
+    return "both_passed" if after == 1 else "still_failing"
+
+
 def analyze(metrics: Path, official_report: Path | None = None, *,
             baseline_metrics: Path | None = None, baseline_official_report: Path | None = None) -> dict:
     cases, summary, profile = _load(metrics, official_report)
@@ -140,14 +150,7 @@ def analyze(metrics: Path, official_report: Path | None = None, *,
     changes: Counter[str] = Counter()
     for task, case in cases.items():
         before, after = base.get(task, {}).get("score"), case["score"]
-        if before is None or after is None:
-            change = "unpaired"
-        elif after > before:
-            change = "improved"
-        elif after < before:
-            change = "regressed"
-        else:
-            change = "both_passed" if after == 1 else "still_failing"
+        change = score_change(before, after)
         case.update(baseline_score=before, change=change)
         changes[change] += 1
     if changes["regressed"]:

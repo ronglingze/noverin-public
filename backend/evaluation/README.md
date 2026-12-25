@@ -11,6 +11,8 @@
 | suites/tools10.json | Tools 消融（10 个专项任务） |
 | [suites/memory_recall.json](suites/memory_recall.json) | SQLite 词法检索（24 条知识、20 条标注查询） |
 | [suites/prompt_recovery.json](suites/prompt_recovery.json) | 纠错提示的下一步决策（8 道发现题、12 道留出题、6 道正常对照题） |
+| [suites/evolution.json](suites/evolution.json) | [离线自优化](../../docs/13-offline-evolution.md)的全量资料对照（15 题） |
+| [suites/evolution_transfer.json](suites/evolution_transfer.json) | 跨任务迁移（6 道进化题、4 道验证题、4 道回归题、6 道最终测试题） |
 
 另有 6 道无选项任务由 [Runtime 回归程序](../src/noverin/evals/recovery_rollout.py) 构造。见 [运行方法与验收条件](../../docs/12-prompt-rsi.md)。只将固定输入纳入版本控制，运行产物和生效策略保存在本地。
 

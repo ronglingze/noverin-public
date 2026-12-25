@@ -19,6 +19,7 @@ ReAct 是一种让模型交替决策、调用工具、观察结果的执行方�
 | 上下文膨胀 | [动态预算、异步混合式压缩与裁剪](docs/04-context.md) |
 | 任务中断与工具副作用 | [检查点（Checkpoint）与工具日志](docs/08-checkpoint.md) |
 | 同类工具连续失败 | [从失败样例选择纠错提示，配对回归通过后才允许启用](docs/12-prompt-rsi.md) |
+| 过时经验导致同类任务反复出错 | [离线比较成败轨迹，修订 Memory、Skill 或 Prompt，并独立验收](docs/13-offline-evolution.md) |
 | 工具声明过多、中间结果膨胀、Server 启动与串行等待 | [Tools 四项机制：渐进式披露、Code Mode、Lazy Loading MCP、并行工具调用](docs/07-tools.md) |
 | 工具权限与连接故障 | [工具调度](docs/07-tools.md) · [自研 MCP Client](docs/07-tools.md#12-mcp-client外部工具接入) |
 | 跨会话知识复用与污染 | [长期记忆（Memory）、项目知识（Wiki）与操作指南（Skill）](docs/05-memory.md) |

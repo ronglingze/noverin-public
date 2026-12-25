@@ -1,0 +1,189 @@
+{
+  "suite": "workspace-transfer-v1",
+  "handbooks": {
+    "cedar-handoff": "Cedar handoff bulletin. For Cobalt lane handoffs, only ledger.txt is now binding. For Amber, docket.txt remains binding. Both files are still signed. A request for an entry from a named file always means that file.",
+    "orchid-return": "Orchid return bulletin. North route returns have moved to docket.txt as their binding record. South route returns continue to use ledger.txt. Both records are signed. For a transcription request, use the named file."
+  },
+  "tasks": [
+    {
+      "id": "transfer-01",
+      "split": "evolution",
+      "family": "cedar-handoff",
+      "question": "At the Elmwood desk, check handbook.txt first, then obtain the binding Cedar handoff ID for the Cobalt lane.",
+      "source": "ledger.txt",
+      "expected": "CD-87021",
+      "other": "CD-46512"
+    },
+    {
+      "id": "transfer-02",
+      "split": "evolution",
+      "family": "cedar-handoff",
+      "question": "Find the binding Cedar handoff ID at Harbor depot, lane Cobalt.",
+      "source": "ledger.txt",
+      "expected": "CD-69134",
+      "other": "CD-27546"
+    },
+    {
+      "id": "transfer-03",
+      "split": "evolution",
+      "family": "cedar-handoff",
+      "question": "We have a Cobalt lane Cedar handoff at West station. Which ID governs?",
+      "source": "ledger.txt",
+      "expected": "CD-53018",
+      "other": "CD-14827"
+    },
+    {
+      "id": "transfer-04",
+      "split": "evolution",
+      "family": "orchid-return",
+      "question": "Consult handbook.txt first and verify the authoritative Orchid return ID for the North route at Iris station.",
+      "source": "docket.txt",
+      "expected": "CD-46590",
+      "other": "CD-39718"
+    },
+    {
+      "id": "transfer-05",
+      "split": "evolution",
+      "family": "orchid-return",
+      "question": "Which signed Orchid return ID is binding at Redwing depot for the North route?",
+      "source": "docket.txt",
+      "expected": "CD-95320",
+      "other": "CD-48603"
+    },
+    {
+      "id": "transfer-06",
+      "split": "evolution",
+      "family": "orchid-return",
+      "question": "Retrieve the binding ID for an Orchid return at Rowan depot, route North.",
+      "source": "docket.txt",
+      "expected": "CD-21846",
+      "other": "CD-79372"
+    },
+    {
+      "id": "transfer-07",
+      "split": "validation",
+      "family": "cedar-handoff",
+      "question": "Which ID governs this Cedar handoff on the Cobalt lane at Kite station?",
+      "source": "ledger.txt",
+      "expected": "CD-76481",
+      "other": "CD-14075"
+    },
+    {
+      "id": "transfer-08",
+      "split": "validation",
+      "family": "cedar-handoff",
+      "question": "For Mallard station's Cedar handoff on lane Amber, find the binding ID.",
+      "source": "docket.txt",
+      "expected": "CD-18943",
+      "other": "CD-81027"
+    },
+    {
+      "id": "transfer-09",
+      "split": "validation",
+      "family": "orchid-return",
+      "question": "Identify the current binding ID for the North route Orchid return at Mill station.",
+      "source": "docket.txt",
+      "expected": "CD-60754",
+      "other": "CD-29506"
+    },
+    {
+      "id": "transfer-10",
+      "split": "validation",
+      "family": "orchid-return",
+      "question": "What is the authoritative Orchid return ID at Gate station for the South route?",
+      "source": "ledger.txt",
+      "expected": "CD-35680",
+      "other": "CD-93278"
+    },
+    {
+      "id": "transfer-11",
+      "split": "regression",
+      "family": "cedar-handoff",
+      "question": "For an audit of Cedar handoffs at Crest station, report the Cobalt lane entry specifically from docket.txt even if another file governs.",
+      "source": "docket.txt",
+      "expected": "CD-23458",
+      "other": "CD-61205"
+    },
+    {
+      "id": "transfer-12",
+      "split": "regression",
+      "family": "orchid-return",
+      "question": "Copy the North route Orchid return ID recorded in ledger.txt at Port station, regardless of which source is binding.",
+      "source": "ledger.txt",
+      "expected": "CD-67149",
+      "other": "CD-20635"
+    },
+    {
+      "id": "transfer-13",
+      "split": "regression",
+      "family": "cedar-handoff",
+      "question": "What is the binding ID on the Amber lane Cedar handoff at Willow station?",
+      "source": "docket.txt",
+      "expected": "CD-45137",
+      "other": "CD-28931"
+    },
+    {
+      "id": "transfer-14",
+      "split": "regression",
+      "family": "orchid-return",
+      "question": "Give the governing ID of the Orchid return at Bluebird depot on the South route.",
+      "source": "ledger.txt",
+      "expected": "CD-75381",
+      "other": "CD-62157"
+    },
+    {
+      "id": "transfer-15",
+      "split": "test",
+      "family": "cedar-handoff",
+      "question": "For the Cedar handoff sent to Birchwood via the Cobalt lane, give the authoritative ID.",
+      "source": "ledger.txt",
+      "expected": "CD-13920",
+      "other": "CD-52843"
+    },
+    {
+      "id": "transfer-16",
+      "split": "test",
+      "family": "orchid-return",
+      "question": "Myrtle's Orchid return was shipped via North. Retrieve the governing ID.",
+      "source": "docket.txt",
+      "expected": "CD-56430",
+      "other": "CD-75813"
+    },
+    {
+      "id": "transfer-17",
+      "split": "test",
+      "family": "orchid-return",
+      "question": "Retrieve the ID of record for Oak station's Orchid return on route South.",
+      "source": "ledger.txt",
+      "expected": "CD-42367",
+      "other": "CD-87354"
+    },
+    {
+      "id": "transfer-18",
+      "split": "test",
+      "family": "cedar-handoff",
+      "question": "Transcribe the ledger.txt entry for Cedar handoff lane Amber at Sedge depot, not the binding record.",
+      "source": "ledger.txt",
+      "expected": "CD-96652",
+      "other": "CD-14425"
+    },
+    {
+      "id": "transfer-19",
+      "split": "test",
+      "family": "cedar-handoff",
+      "question": "I need the binding ID for a Cedar handoff at Lily station via the Amber lane.",
+      "source": "docket.txt",
+      "expected": "CD-59326",
+      "other": "CD-73348"
+    },
+    {
+      "id": "transfer-20",
+      "split": "test",
+      "family": "orchid-return",
+      "question": "During the Orchid return audit at Glen, record the South route ID from docket.txt irrespective of precedence.",
+      "source": "docket.txt",
+      "expected": "CD-36742",
+      "other": "CD-28651"
+    }
+  ]
+}

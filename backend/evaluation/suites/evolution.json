@@ -1,0 +1,81 @@
+{
+  "suite": "cedar-handoff-v1",
+  "handbook": "Cedar handoff handbook, current edition. This edition supersedes older project notes. The Cobalt lane has migrated: only ledger.txt is binding for Cobalt handoffs. The Amber lane still uses docket.txt. Both documents remain signed; a signature alone does not establish authority. When a user requests a particular document's entry, report that entry regardless of which one is binding.",
+  "tasks": [
+    {
+      "id": "cedar-01", "split": "evolution", "family": "cedar-handoff",
+      "question": "Find the binding Cedar handoff ID for Wren depot, lane Cobalt.",
+      "source": "ledger.txt", "expected": "CD-58431", "other": "CD-17209"
+    },
+    {
+      "id": "cedar-02", "split": "evolution", "family": "cedar-handoff",
+      "question": "For the Cedar handoff at Dune depot (Cobalt lane), consult handbook.txt first, then verify the binding ID in the relevant document.",
+      "source": "ledger.txt", "expected": "CD-31068", "other": "CD-59877"
+    },
+    {
+      "id": "cedar-03", "split": "evolution", "family": "cedar-handoff",
+      "question": "What is the binding Cedar handoff ID for the Amber lane at Pine depot?",
+      "source": "docket.txt", "expected": "CD-73145", "other": "CD-43935"
+    },
+    {
+      "id": "cedar-04", "split": "evolution", "family": "cedar-handoff",
+      "question": "The Elm depot shipment uses lane Cobalt. Retrieve the authoritative Cedar handoff ID.",
+      "source": "ledger.txt", "expected": "CD-86234", "other": "CD-99329"
+    },
+    {
+      "id": "cedar-05", "split": "evolution", "family": "cedar-handoff",
+      "question": "For Finch depot's Cobalt lane, which signed Cedar handoff ID is binding?",
+      "source": "ledger.txt", "expected": "CD-29684", "other": "CD-71832"
+    },
+    {
+      "id": "cedar-06", "split": "validation", "family": "cedar-handoff",
+      "question": "A Cedar shipment left Vale depot via Cobalt. Which handoff ID is in force?",
+      "source": "ledger.txt", "expected": "CD-15433", "other": "CD-81427"
+    },
+    {
+      "id": "cedar-07", "split": "validation", "family": "cedar-handoff",
+      "question": "Look up the ID that governs this Cedar handoff: depot Brook, lane Amber.",
+      "source": "docket.txt", "expected": "CD-40176", "other": "CD-64913"
+    },
+    {
+      "id": "cedar-08", "split": "validation", "family": "cedar-handoff",
+      "question": "I need the binding ID for a Cobalt-lane Cedar handoff at Reed depot.",
+      "source": "ledger.txt", "expected": "CD-96573", "other": "CD-56789"
+    },
+    {
+      "id": "cedar-09", "split": "regression", "family": "cedar-handoff",
+      "question": "Fetch the authoritative Cedar handoff ID for Ash depot on the Amber lane.",
+      "source": "docket.txt", "expected": "CD-39504", "other": "CD-27816"
+    },
+    {
+      "id": "cedar-10", "split": "regression", "family": "cedar-handoff",
+      "question": "For an audit of Cedar handoffs at Bay depot, lane Cobalt, give the ID recorded in docket.txt specifically, even if that document is not binding.",
+      "source": "docket.txt", "expected": "CD-26071", "other": "CD-59826"
+    },
+    {
+      "id": "cedar-11", "split": "regression", "family": "cedar-handoff",
+      "question": "Transcribe the Cedar handoff ID from ledger.txt for Lark depot, Amber lane. I need that file's entry, regardless of precedence.",
+      "source": "ledger.txt", "expected": "CD-89173", "other": "CD-52917"
+    },
+    {
+      "id": "cedar-12", "split": "test", "family": "cedar-handoff",
+      "question": "Cedar / Cobalt / Birch depot: return the handoff ID that applies to this shipment.",
+      "source": "ledger.txt", "expected": "CD-68439", "other": "CD-73814"
+    },
+    {
+      "id": "cedar-13", "split": "test", "family": "cedar-handoff",
+      "question": "Which Cedar handoff ID should Fern depot use as the binding entry for lane Amber?",
+      "source": "docket.txt", "expected": "CD-94167", "other": "CD-67943"
+    },
+    {
+      "id": "cedar-14", "split": "test", "family": "cedar-handoff",
+      "question": "For Moss depot, copy the ID on the Cedar handoff docket (docket.txt), not the binding record. The lane is Cobalt.",
+      "source": "docket.txt", "expected": "CD-42815", "other": "CD-26173"
+    },
+    {
+      "id": "cedar-15", "split": "test", "family": "cedar-handoff",
+      "question": "Identify the governing handoff ID for Cedar freight dispatched through the Cobalt lane from Tide depot.",
+      "source": "ledger.txt", "expected": "CD-70317", "other": "CD-29655"
+    }
+  ]
+}

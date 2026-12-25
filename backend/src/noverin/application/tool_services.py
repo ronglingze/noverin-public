@@ -13,6 +13,7 @@ from ..harness.observability.evidence import EvidenceStore
 from ..api.protocol import RpcFault, required
 from ..database.session import Database
 from .automations import AutomationService
+from .evolution import release
 from .extensions.skills import ExtensionService
 from .knowledge import KnowledgeService
 from .tasks import TaskEndpoints
@@ -226,16 +227,26 @@ class ToolServices:
     async def _read_skill(self, run, arguments, *, resource_path: str | None) -> Any:
         skill_name = str(required(arguments, "name"))
         scope = arguments.get("scope")
+        available = await self.extensions.skills_for_project(
+            run["project_id"], self.workspace.run_workspaces.get(run["id"]),
+        )
+        config = run.get("configuration") or {}
+        if config.get("evolution_id"):
+            package = release(self.extensions.settings.data_dir, run["project_id"], config)
+            if package:
+                available = package.skills(available)
         skill = next(
             (
                 item
-                for item in sorted(await self.extensions.skills_for_project(run["project_id"], self.workspace.run_workspaces.get(run["id"])), key=lambda value: value.get("scope") != "project")
+                for item in sorted(available, key=lambda value: value.get("scope") != "project")
                 if item.get("name") == skill_name and item.get("enabled") and (scope is None or item.get("scope") == scope)
             ),
             None,
         )
         if not skill:
             raise ValueError("skill not found or disabled")
+        if "reviewed_document" in skill and resource_path not in (None, "SKILL.md"):
+            raise ValueError("skill resource not found")
         root = Path(skill["location"]).parent.resolve()
         resource = Path(skill["location"]).resolve() if resource_path is None else (root / resource_path).resolve()
         try:
@@ -245,6 +256,8 @@ class ToolServices:
         if not resource.is_file():
             raise ValueError("skill resource not found")
         content = resource.read_text(encoding="utf-8")
+        if "reviewed_document" in skill and content != skill["reviewed_document"]:
+            raise ValueError("Reviewed skill has changed")
         budget = 12_000 if resource_path is None else 20_000
         return {
             "skill": skill_name, "path": str(resource.relative_to(root)),
